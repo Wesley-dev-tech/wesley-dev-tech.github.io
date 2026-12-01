@@ -1574,8 +1574,21 @@ document.addEventListener("DOMContentLoaded", function () {
 // ook opent zonder internet en bezoekers het op hun beginscherm kunnen zetten. Op een gewone
 // http-pagina laat de browser dit niet toe, vandaar de controle.
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    // Neemt een nieuwe service worker het over van een oude, dan staat er misschien nog een
+    // oude versie van de bestanden op het scherm: één keer herladen haalt de nieuwe binnen.
+    // Bij het allereerste bezoek is er nog geen oude, dan wordt er niets herladen.
+    const hadAlEenServiceWorker = Boolean(navigator.serviceWorker.controller);
+    let alHerladen = false;
+
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (hadAlEenServiceWorker && !alHerladen) {
+            alHerladen = true;
+            location.reload();
+        }
+    });
+
     window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/sw.js").catch(function (fout) {
+        navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(function (fout) {
             console.warn("Service worker niet geregistreerd:", fout);
         });
     });
