@@ -194,6 +194,9 @@ function vertaalPagina() {
 // De onderdelen in DOMContentLoaded zetten hun eigen functie in deze lijst.
 const bijTaalwissel = [];
 
+// Wat er mee moet bij een themawissel, zoals de screenshot in een open projectvenster.
+const bijThemawissel = [];
+
 function wisselTaal(taal) {
     huidigeTaal = taal === "nl" ? "nl" : "en";
     document.documentElement.lang = huidigeTaal;
@@ -301,6 +304,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const nieuwThema = document.documentElement.dataset.theme === "light" ? "dark" : "light";
 
         zetThema(nieuwThema);
+        bijThemawissel.forEach(function (werkBij) {
+            werkBij();
+        });
 
         // De keuze onthouden voor een volgend bezoek; lukt dat niet, dan geldt ze alleen nu
         try {
@@ -1161,6 +1167,14 @@ document.addEventListener("DOMContentLoaded", function () {
             projectModal.focus();
         }
     }
+
+    // Wisselt het thema terwijl een project openstaat (bv. met de T), dan krijgt het venster de
+    // screenshot en de demo van het nieuwe thema: licht bij licht, donker bij donker.
+    bijThemawissel.push(function () {
+        if (projectModal.open && huidigeProjectkaart) {
+            vulProjectModal(huidigeProjectkaart);
+        }
+    });
 
     vorigProjectKnop.addEventListener("click", function () {
         toonAnderProject(-1);
