@@ -1808,7 +1808,8 @@ html.modal-is-open {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
+    /* 16:10, tenzij een project een eigen verhouding heeft (verhouding in script.js) */
+    aspect-ratio: var(--screenshot-verhouding, 16 / 10);
     object-fit: cover;
     object-position: top;
     border: 1px solid var(--border-color);

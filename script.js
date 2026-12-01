@@ -470,6 +470,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Projecten, van oud naar nieuw. Een nieuw project zet je gewoon onderaan de lijst,
     // met een korte teaser voor de kaart en een screenshot in images/ voor het detailvenster.
     // Heeft een project ook een lichte versie, zet die dan in afbeeldingLicht (en demoLicht).
+    // Screenshots zijn 1280 x 800 (16:10); heeft er een een andere hoogte, zet dan verhouding: "1280 / hoogte".
     // slug: vaste korte naam voor de eigen link van het project (#project-slug), in beide talen gelijk.
     // Teksten in twee talen schrijf je als { en: "...", nl: "..." }, ook een screenshot per taal
     // (afbeelding en afbeeldingLicht); een naam die in beide
@@ -737,8 +738,9 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             tags: ["HTML", "CSS", "JavaScript", "Vite", "PWA"],
             demo: "https://bloei-demo.vercel.app/#/vandaag",
-            afbeelding: "images/bloei-app-v3-dark.webp",
-            afbeeldingLicht: "images/bloei-app-v3-light.webp",
+            afbeelding: "images/bloei-app-v4-dark.webp",
+            afbeeldingLicht: "images/bloei-app-v4-light.webp",
+            verhouding: "1280 / 690",
             code: "https://github.com/Wesley-dev-tech/bloei"
         },
     ];
@@ -1004,6 +1006,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const screenshotPad = inThema(inTaal(project.afbeelding), inTaal(project.afbeeldingLicht));
         const nieuweScreenshot = new URL(screenshotPad, document.baseURI).href;
+
+        // Een eigen verhouding van de screenshot (breedte / hoogte), anders geldt 16:10 uit style.css
+        if (project.verhouding) {
+            projectModalAfbeelding.style.setProperty("--screenshot-verhouding", project.verhouding);
+        } else {
+            projectModalAfbeelding.style.removeProperty("--screenshot-verhouding");
+        }
 
         if (projectModalAfbeelding.src !== nieuweScreenshot) {
             projectModalAfbeelding.classList.remove("is-geladen");
