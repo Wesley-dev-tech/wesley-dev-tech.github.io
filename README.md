@@ -40,7 +40,7 @@ The light theme uses warm off-white "paper" tones, near-black text and a deeper 
 
 All colors, radii and spacing live as CSS variables at the top of `style.css`. Type is set in Schibsted Grotesk, with IBM Plex Mono for small technical details such as section numbers, labels and the scrolling text bar.
 
-The CSS and JavaScript URLs in `index.html` (`style.css`, `lang/en.js`, `lang/nl.js`, `script.js` and `cv-pdf.js`) share one version query string (`?v=161`). Raise all of them together after a change so browsers load the new files. Leave the favicon URLs alone unless the icon itself changes: every new favicon URL makes Google start over before it shows the icon in search results.
+The CSS and JavaScript URLs in `index.html` (`style.css`, `lang/en.js`, `lang/nl.js`, `script.js` and `cv-pdf.js`) share one version query string (`?v=163`). Raise all of them together after a change so browsers load the new files. Leave the favicon URLs alone unless the icon itself changes: every new favicon URL makes Google start over before it shows the icon in search results.
 
 ## How to View
 
@@ -87,6 +87,7 @@ The same tech stack as on my GitHub profile: frontend (HTML, CSS, JavaScript, Ty
 - Vloermeesters tile price calculator: a course project for a fictional tiling company, with JavaScript price calculations and downloadable PDF quotes made with jsPDF.
 - Griezelnacht exam: my exam for the Fundamentals & tooling module, a fictional Halloween night at Kasteel Ravenhoek built with Bootstrap, Flexbox, CSS variables and Google Fonts. Its modal also shows the score (96/100) and my teacher's feedback.
 - North Pole on Christmas Eve: an interactive 3D night scene with Santa's workshop and an elf village full of animated elves, built with Three.js, procedural textures, custom GLSL shaders and procedural Web Audio, without 3D models or image files.
+- Bloei app: a personal diary as an installable web app (PWA) for meals, drinks, supplements and weight, with weather, badges, PDF reports and reminders. Built with Vite and IndexedDB; all diary data stays on the device. The modal links to the public demo and to the code.
 
 Each project has its own GitHub repository. The detail modal of each project links to the live demo on GitHub Pages (`https://wesley-dev-tech.github.io/<repo>/`) and to the code on GitHub.
 

@@ -707,27 +707,29 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             icoon: "fa-seedling",
             beschrijving: {
-                en: "Bloei holds a day together: what you eat and drink, your supplements, your mood "
-                    + "and energy, and your weight once a week. Not an app that turns red because "
-                    + "you're 42 calories over, but one that also notices it was simply a good day. "
+                en: "Bloei holds a day together: what you eat and drink, your supplements, "
+                    + "and your weight once a week. Not an app that turns red because "
+                    + "you're 42 calories over, but one that also notices it was simply a good day, "
+                    + "with encouraging words, badges to collect and the weather of the day. "
                     + "It's a progressive web app built with Vite: it sits on an iPhone or Android "
                     + "home screen as if it came from a store, and it keeps working in a basement with no "
-                    + "signal, because everything lives locally in IndexedDB. Nothing leaves the "
-                    + "device, which does make debugging a sport. The real version runs on Vercel "
-                    + "from a private repository; what you see here is the demo, with Sofie and her "
+                    + "signal, because everything lives locally in IndexedDB. Your diary never leaves the "
+                    + "device, which does make debugging a sport. The real version runs on Vercel; "
+                    + "what you see here is the demo, with Sofie and her "
                     + "invented day. Click it all to pieces, 'Opnieuw beginnen' says nothing "
                     + "ever happened. Rather have the real thing than the demo? Send me a message "
                     + "through the contact form below, on WhatsApp or on Messenger: the app is "
                     + "yours, completely free.",
-                nl: "Bloei houdt een dag samen: wat je eet en drinkt, je supplementen, je stemming "
-                    + "en energie, en wekelijks je gewicht. Geen app die in het rood springt omdat "
+                nl: "Bloei houdt een dag samen: wat je eet en drinkt, je supplementen "
+                    + "en wekelijks je gewicht. Geen app die in het rood springt omdat "
                     + "je 42 calorieën te ver zit, wel eentje die ook opmerkt dat het gewoon een "
-                    + "goeie dag was. Het is een progressive web app gebouwd met Vite: ze staat op "
+                    + "goeie dag was, met bemoedigende woorden, badges om te verzamelen en het weer "
+                    + "van de dag. Het is een progressive web app gebouwd met Vite: ze staat op "
                     + "het beginscherm van je iPhone of Android-toestel alsof ze uit een store "
                     + "komt, en blijft "
-                    + "werken in een kelder zonder bereik, want alles leeft lokaal in IndexedDB. Er "
-                    + "gaat niets het toestel af, wat debuggen meteen een sport maakt. De echte "
-                    + "versie draait op Vercel vanuit een privérepository; wat je hier ziet is de "
+                    + "werken in een kelder zonder bereik, want alles leeft lokaal in IndexedDB. Je "
+                    + "dagboek gaat nooit het toestel af, wat debuggen meteen een sport maakt. De echte "
+                    + "versie draait op Vercel; wat je hier ziet is de "
                     + "demo, met Sofie en haar verzonnen dag. Klik gerust alles kapot, met "
                     + "'Opnieuw beginnen' is er niets gebeurd. Liever de echte app dan de demo? "
                     + "Stuur me een bericht via het contactformulier hieronder, via WhatsApp of "
@@ -736,7 +738,8 @@ document.addEventListener("DOMContentLoaded", function () {
             tags: ["HTML", "CSS", "JavaScript", "Vite", "PWA"],
             demo: "https://bloei-demo.vercel.app/#/vandaag",
             afbeelding: "images/bloei-app-dark.webp",
-            afbeeldingLicht: "images/bloei-app-light.webp"
+            afbeeldingLicht: "images/bloei-app-light.webp",
+            code: "https://github.com/Wesley-dev-tech/bloei"
         },
     ];
 
