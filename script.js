@@ -737,8 +737,8 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             tags: ["HTML", "CSS", "JavaScript", "Vite", "PWA"],
             demo: "https://bloei-demo.vercel.app/#/vandaag",
-            afbeelding: "images/bloei-app-dark.webp",
-            afbeeldingLicht: "images/bloei-app-light.webp",
+            afbeelding: "images/bloei-app-v2-dark.webp",
+            afbeeldingLicht: "images/bloei-app-v2-light.webp",
             code: "https://github.com/Wesley-dev-tech/bloei"
         },
     ];

@@ -2,7 +2,7 @@
 // ook opent zonder internet en bij een tweede bezoek meteen op het scherm staat.
 // Verhoog het versienummer bij elke wijziging aan deze lijst: oude caches worden dan opgeruimd.
 
-const VERSIE = "portfolio-v1";
+const VERSIE = "portfolio-v2";
 const SCHIL = VERSIE + "-schil";
 const LOPEND = VERSIE + "-lopend";
 
@@ -79,12 +79,14 @@ self.addEventListener("fetch", function (gebeurtenis) {
         return;
     }
 
-    // Eigen bestanden: meteen uit de cache en ondertussen op de achtergrond vernieuwen.
-    // ignoreSearch: style.css en script.js worden geladen met een versienummer achter de naam
-    // (?v=161); zonder deze optie zou de bewaarde versie niet gevonden worden.
+    // Eigen bestanden: precies dit adres in de cache, dan meteen uit de cache en ondertussen op de
+    // achtergrond vernieuwen. style.css en script.js worden geladen met een versienummer achter de
+    // naam (?v=164): na een nieuw versienummer staat dat adres nog niet in de cache en komt het
+    // bestand van het net. Alleen zonder net valt de site terug op een oudere versie van
+    // hetzelfde bestand (ignoreSearch), zodat ze ook offline opent.
     if (url.origin === self.location.origin) {
         gebeurtenis.respondWith(
-            caches.match(verzoek, { ignoreSearch: true }).then(function (bewaard) {
+            caches.match(verzoek).then(function (bewaard) {
                 const vanHetNet = fetch(verzoek).then(function (antwoord) {
                     if (antwoord && antwoord.status === 200) {
                         const kopie = antwoord.clone();
@@ -94,7 +96,7 @@ self.addEventListener("fetch", function (gebeurtenis) {
                     }
                     return antwoord;
                 }).catch(function () {
-                    return bewaard;
+                    return bewaard || caches.match(verzoek, { ignoreSearch: true });
                 });
 
                 return bewaard || vanHetNet;
