@@ -788,7 +788,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             tags: ["Angular", "TypeScript", "Node.js", "Express.js", "REST API", "PWA"],
             demo: "https://filmkompas.vercel.app/",
-            afbeelding: "images/filmkompas.webp",
+            afbeelding: "images/filmkompas-v2.webp",
             code: "https://github.com/Wesley-dev-tech/angular-movie-app"
         },
     ];

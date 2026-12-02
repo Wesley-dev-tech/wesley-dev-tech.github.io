@@ -1585,10 +1585,13 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     list-style: none;
 }
 
-/* Plaats voor twee rijen tags, of voor meer als een kaart er meer nodig heeft: script.js meet
+/* De tags zijn op elk scherm even breed als in de smalste desktopkaart, zodat ze overal op
+   dezelfde manier over de rijen verdeeld staan (Filmkompas altijd op drie rijen).
+   Plaats voor twee rijen tags, of voor meer als een kaart er meer nodig heeft: script.js meet
    de hoogste lijst. Zo begint de eerste rij in elke kaart op dezelfde hoogte */
 .project-card .project-tags {
     align-content: flex-start;
+    max-width: 13.1rem;
     min-height: max(56px, var(--tags-hoogte, 0px));
 }
 
