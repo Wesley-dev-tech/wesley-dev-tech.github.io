@@ -763,7 +763,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     + "lights on. Under the hood runs Angular 22, entirely on signals. RxJS is only still "
                     + "in package.json because Angular itself can't live without it. The films come from "
                     + "OMDb and the Dutch plot from DeepL, but the app talks to neither of them: my own "
-                    + "API in Node and Express sits in between, guarding the keys and remembering what "
+                    + "REST API in Node and Express sits in between, guarding the keys and remembering what "
                     + "has been asked before. It has to, because OMDb sometimes thinks about a single "
                     + "film for seven seconds. Search for 'batman' and the page count is right from the "
                     + "start. As a former accountant I can't sleep with a number that changes along the "
@@ -777,7 +777,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     + "Onder de motorkap draait Angular 22, volledig op signals. RxJS staat alleen nog "
                     + "in package.json omdat Angular er zelf niet zonder kan. De films komen van OMDb "
                     + "en de Nederlandse plot van DeepL, maar de app praat met geen van beide: daar zit "
-                    + "mijn eigen API in Node en Express tussen, die de sleutels bewaakt en onthoudt "
+                    + "mijn eigen REST API in Node en Express tussen, die de sleutels bewaakt en onthoudt "
                     + "wat al eens gevraagd is. Nodig ook, want OMDb denkt soms zeven seconden na over "
                     + "één film. Zoek op 'batman' en het aantal pagina's klopt van bij het begin. Als "
                     + "ex-boekhouder slaap ik niet met een cijfer dat onderweg nog verandert. Deel "
@@ -786,7 +786,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     + "afstandsbediening krijgt, vecht je thuis zelf uit. Dat merge conflict los ik "
                     + "niet op."
             },
-            tags: ["Angular", "TypeScript", "Node.js", "Express.js", "PWA"],
+            tags: ["Angular", "TypeScript", "Node.js", "Express.js", "REST API", "PWA"],
             demo: "https://filmkompas.vercel.app/",
             afbeelding: "images/filmkompas.webp",
             code: "https://github.com/Wesley-dev-tech/angular-movie-app"
