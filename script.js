@@ -894,7 +894,8 @@ document.addEventListener("DOMContentLoaded", function () {
         toonProjectpagina(huidigeProjectpagina);
     });
 
-    // Elke kaart even hoog als de hoogste in dezelfde lijst, ook op een andere pagina.
+    // Elke kaart even hoog als de hoogste in dezelfde lijst, ook op een andere pagina,
+    // met in elke kaart evenveel plaats voor de tags.
     // Verborgen kaarten worden heel even getoond om ze te kunnen meten.
     function maakKaartenEvenHoog(kaarten) {
         const verborgenKaarten = kaarten.filter(function (kaart) {
@@ -903,7 +904,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         kaarten.forEach(function (kaart) {
             kaart.style.removeProperty("--kaart-hoogte");
+            kaart.style.removeProperty("--tags-hoogte");
             kaart.hidden = false;
+        });
+
+        // Eerst de tags: elke kaart krijgt plaats voor evenveel rijen als de kaart met de meeste
+        // rijen, zodat de lijn en de eerste rij tags overal op dezelfde hoogte staan
+        const hoogsteTags = Math.max(...kaarten.map(function (kaart) {
+            return kaart.querySelector(".project-tags").offsetHeight;
+        }));
+
+        kaarten.forEach(function (kaart) {
+            kaart.style.setProperty("--tags-hoogte", hoogsteTags + "px");
         });
 
         const hoogste = Math.max(...kaarten.map(function (kaart) {
