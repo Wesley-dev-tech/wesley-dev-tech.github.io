@@ -744,9 +744,8 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             tags: ["HTML", "CSS", "JavaScript", "Vite", "PWA"],
             demo: "https://bloei-demo.vercel.app/#/vandaag",
-            afbeelding: "images/bloei-app-v4-dark.webp",
-            afbeeldingLicht: "images/bloei-app-v4-light.webp",
-            verhouding: "1280 / 690",
+            afbeelding: "images/bloei-app-v5-dark.webp",
+            afbeeldingLicht: "images/bloei-app-v5-light.webp",
             code: "https://github.com/Wesley-dev-tech/bloei"
         },
         {
