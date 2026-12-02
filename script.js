@@ -749,6 +749,49 @@ document.addEventListener("DOMContentLoaded", function () {
             verhouding: "1280 / 690",
             code: "https://github.com/Wesley-dev-tech/bloei"
         },
+        {
+            titel: "Filmkompas",
+            slug: "filmkompas",
+            teaser: {
+                en: "Angular? Only one angle matters here: the one from your couch. A compass that finds your next film as you type.",
+                nl: "Angular? Hier telt maar één hoek: die van je zetel. Een kompas dat je volgende film vindt terwijl je typt."
+            },
+            icoon: "fa-compass",
+            beschrijving: {
+                en: "Choosing what to watch tonight often takes longer than the film itself. Filmkompas "
+                    + "(Dutch for film compass) shortens that: type a title and the results appear while "
+                    + "you're still typing, or browse twelve themes, from series to binge to horror, "
+                    + "lights on. Under the hood runs Angular 22, entirely on signals. RxJS is only still "
+                    + "in package.json because Angular itself can't live without it. The films come from "
+                    + "OMDb and the Dutch plot from DeepL, but the app talks to neither of them: my own "
+                    + "API in Node and Express sits in between, guarding the keys and remembering what "
+                    + "has been asked before. It has to, because OMDb sometimes thinks about a single "
+                    + "film for seven seconds. Search for 'batman' and the page count is right from the "
+                    + "start. As a former accountant I can't sleep with a number that changes along the "
+                    + "way. Hand out stars, save favourites and tick off what you've already seen: it "
+                    + "all stays in your own browser, so I can't judge your taste in films. Who gets "
+                    + "the remote is something you fight out at home. That merge conflict I'm not "
+                    + "resolving.",
+                nl: "Kiezen wat je vanavond kijkt duurt vaak langer dan de film zelf. Filmkompas kort "
+                    + "dat in: typ een titel en de resultaten staan er terwijl je nog typt, of blader "
+                    + "door twaalf thema's, van 'Series om te bingen' tot 'Horror', met het licht aan. "
+                    + "Onder de motorkap draait Angular 22, volledig op signals. RxJS staat alleen nog "
+                    + "in package.json omdat Angular er zelf niet zonder kan. De films komen van OMDb "
+                    + "en de Nederlandse plot van DeepL, maar de app praat met geen van beide: daar zit "
+                    + "mijn eigen API in Node en Express tussen, die de sleutels bewaakt en onthoudt "
+                    + "wat al eens gevraagd is. Nodig ook, want OMDb denkt soms zeven seconden na over "
+                    + "één film. Zoek op 'batman' en het aantal pagina's klopt van bij het begin. Als "
+                    + "ex-boekhouder slaap ik niet met een cijfer dat onderweg nog verandert. Deel "
+                    + "sterren uit, bewaar favorieten en vink af wat je al gezien hebt: alles blijft "
+                    + "in je eigen browser, dus over je filmsmaak kan ik niet oordelen. Wie de "
+                    + "afstandsbediening krijgt, vecht je thuis zelf uit. Dat merge conflict los ik "
+                    + "niet op."
+            },
+            tags: ["Angular", "TypeScript", "Node.js", "Express.js", "PWA"],
+            demo: "https://filmkompas.vercel.app/",
+            afbeelding: "images/filmkompas.webp",
+            code: "https://github.com/Wesley-dev-tech/angular-movie-app"
+        },
     ];
 
     const projectLijst = document.querySelector("#project-list");
