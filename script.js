@@ -482,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // (afbeelding en afbeeldingLicht); een naam die in beide
     // talen gelijk is (zoals "Polestar 6"), mag gewoon tekst blijven.
     // icoon: een icoon van Font Awesome (fa-...) of een eigen icoon uit style.css (icon-..., zoals
-    // icon-jiri: het logo van de app, in het koper van het icoonvak).
+    // icon-jiri en icon-bloei: het logo van de app, in het koper van het icoonvak).
     const projecten = [
         {
             titel: "Polestar 6",
@@ -708,13 +708,13 @@ document.addEventListener("DOMContentLoaded", function () {
             code: "https://github.com/Wesley-dev-tech/noordpool-kerstavond"
         },
         {
-            titel: "Bloei app",
+            titel: "Bloei",
             slug: "bloei-app",
             teaser: {
                 en: "A diary without red numbers or guilt. Your data stays home: even I can't see it.",
                 nl: "Een dagboek zonder rode cijfers of schuldgevoel. Je gegevens blijven thuis: zelfs ik kan ze niet zien."
             },
-            icoon: "fa-seedling",
+            icoon: "icon-bloei",
             beschrijving: {
                 en: "Bloei holds a day together: what you eat and drink, your supplements, "
                     + "and your weight once a week. Not an app that turns red because "
