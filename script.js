@@ -481,6 +481,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Teksten in twee talen schrijf je als { en: "...", nl: "..." }, ook een screenshot per taal
     // (afbeelding en afbeeldingLicht); een naam die in beide
     // talen gelijk is (zoals "Polestar 6"), mag gewoon tekst blijven.
+    // icoon: een icoon van Font Awesome (fa-...) of een eigen icoon uit style.css (icon-..., zoals
+    // icon-jiri: het logo van de app, in het koper van het icoonvak).
     const projecten = [
         {
             titel: "Polestar 6",
@@ -790,6 +792,50 @@ document.addEventListener("DOMContentLoaded", function () {
             demo: "https://filmkompas.vercel.app/",
             afbeelding: "images/filmkompas-v2.webp",
             code: "https://github.com/Wesley-dev-tech/angular-movie-app"
+        },
+        {
+            titel: "JiRi",
+            slug: "jiri",
+            teaser: {
+                en: "A fortune made for you: the weather in your city and your Chinese animal. With a seal on it, as it should be.",
+                nl: "Een geluksbericht op maat: het weer in je stad en je Chinese dier. Met een zegel erop, zoals het hoort."
+            },
+            icoon: "icon-jiri",
+            beschrijving: {
+                en: "Whether you need an umbrella is a question for the weather forecast. Whether it will be "
+                    + "a good day is one for your Chinese zodiac animal. JiRi (吉日, Chinese for 'lucky day') "
+                    + "brings the two together: enter your name, date of birth and city and you get the weather "
+                    + "right now, your animal, your element, yin or yang and a saying that suits you. If you "
+                    + "were born in January or February, JiRi first checks when Chinese New Year fell that "
+                    + "year. That is how many a tiger found out it is actually an ox. Under the hood runs "
+                    + "Angular 22, entirely on signals. The weather comes from Visual Crossing and the cities "
+                    + "from Open-Meteo, but the app talks to neither of them: my own REST API in Node and "
+                    + "Express sits in between, guarding the key and working out the zodiac itself. Touch the "
+                    + "logo, with your mouse or your finger, and the seal with 吉 ('luck') stamps itself again. "
+                    + "In the weather icons the sun turns and the rain falls, and on your phone you swipe from "
+                    + "tab to tab. Your fortune sits entirely in the link, so sharing takes one tap, and your "
+                    + "details are only stored on your own device. Whether it really becomes a lucky day is out "
+                    + "of my hands: the sun isn't in my repo yet. A saying for the road is always included, "
+                    + "though.",
+                nl: "Of je een paraplu nodig hebt, weet het weerbericht. Of het een goeie dag wordt, vraag je "
+                    + "beter aan je Chinese dier. JiRi (吉日, Chinees voor 'geluksdag') brengt ze samen: vul je "
+                    + "naam, geboortedatum en stad in en je krijgt het weer van nu, je dier, je element, yin of "
+                    + "yang en een wijsheid die bij je past. Ben je in januari of februari geboren, dan kijkt "
+                    + "JiRi eerst na wanneer Chinees Nieuwjaar dat jaar viel. Zo ontdekte al menig tijger dat "
+                    + "hij eigenlijk een os is. Onder de motorkap draait Angular 22, volledig op signals. Het "
+                    + "weer komt van Visual Crossing en de steden van Open-Meteo, maar de app praat met geen "
+                    + "van beide: daar zit mijn eigen REST API in Node en Express tussen, die de sleutel "
+                    + "bewaakt en zelf de dierenriem uitrekent. Raak het logo aan, met je muis of je vinger, en "
+                    + "het zegel met 吉 ('geluk') stempelt opnieuw. In de weericoontjes draait de zon en valt de "
+                    + "regen, en op je gsm veeg je van tab naar tab. Je geluksbericht zit volledig in de link, "
+                    + "dus delen is één tik, en je gegevens worden alleen op je eigen toestel bewaard. Of het "
+                    + "ook echt een geluksdag wordt, heb ik niet in de hand: de zon zit nog niet in mijn repo. "
+                    + "Een wijsheid voor onderweg krijg je er wel altijd bij."
+            },
+            tags: ["Angular", "TypeScript", "Node.js", "Express.js", "REST API", "PWA"],
+            demo: "https://angular-app-china.vercel.app/",
+            afbeelding: "images/jiri.webp",
+            code: "https://github.com/Wesley-dev-tech/angular-app-china"
         },
     ];
 
