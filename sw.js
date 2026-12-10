@@ -81,7 +81,7 @@ self.addEventListener("fetch", function (gebeurtenis) {
 
     // Eigen bestanden: precies dit adres in de cache, dan meteen uit de cache en ondertussen op de
     // achtergrond vernieuwen. style.css en script.js worden geladen met een versienummer achter de
-    // naam (?v=180): na een nieuw versienummer staat dat adres nog niet in de cache en komt het
+    // naam (?v=181): na een nieuw versienummer staat dat adres nog niet in de cache en komt het
     // bestand van het net. Alleen zonder net valt de site terug op een oudere versie van
     // hetzelfde bestand (ignoreSearch), zodat ze ook offline opent.
     if (url.origin === self.location.origin) {
