@@ -1,0 +1,27 @@
+/* De doorlinkpagina is maar een fractie van een seconde te zien (of langer zonder JavaScript):
+   rustig in de kleuren van het donkere thema van het portfolio. */
+body {
+    margin: 0;
+    background: #161513;
+    color: #ece7dd;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.doorlink {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 100vh;
+    padding: 24px;
+    text-align: center;
+}
+
+.doorlink p {
+    margin: 0;
+}
+
+.doorlink a {
+    color: #d4895f;
+}

@@ -65,10 +65,14 @@ self.addEventListener("fetch", function (gebeurtenis) {
     if (verzoek.mode === "navigate") {
         gebeurtenis.respondWith(
             fetch(verzoek).then(function (antwoord) {
-                const kopie = antwoord.clone();
-                caches.open(SCHIL).then(function (cache) {
-                    cache.put("/index.html", kopie);
-                });
+                // Alleen de homepagina bewaren als /index.html, niet een andere pagina zoals de
+                // doorlinkpagina /github/: anders zou die offline de homepagina vervangen.
+                if (url.pathname === "/" || url.pathname === "/index.html") {
+                    const kopie = antwoord.clone();
+                    caches.open(SCHIL).then(function (cache) {
+                        cache.put("/index.html", kopie);
+                    });
+                }
                 return antwoord;
             }).catch(function () {
                 return caches.match("/index.html").then(function (bewaard) {
