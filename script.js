@@ -1278,13 +1278,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Terug- of vooruitknop: venster openen, wisselen of sluiten volgens het adres
-    // Zwevende pil naar de stemming van P-Doom. Het kruisje verbergt hem alleen voor deze keer:
-    // na een refresh of een nieuw bezoek staat hij er weer. De kleine link eronder gaat naar
-    // mijn verhaal op LinkedIn.
+    // Zwevende pil naar de stemming van P-Doom. Hij vliegt binnen zodra de pagina volledig is
+    // ingeladen (ook afbeeldingen en lettertypen), zodat je het invliegen echt ziet. Het kruisje
+    // verbergt hem alleen voor deze keer: na een refresh of een nieuw bezoek staat hij er weer.
+    // De kleine link eronder gaat naar mijn verhaal op LinkedIn.
     const pdoomPil = document.querySelector("#pdoom-pil");
 
     if (pdoomPil) {
-        pdoomPil.hidden = false;
+        const toonPdoomPil = function () {
+            // Eén beeld wachten, zodat de pagina eerst op het scherm staat en dan pas de pil invliegt
+            requestAnimationFrame(function () {
+                pdoomPil.hidden = false;
+            });
+        };
+
+        if (document.readyState === "complete") {
+            toonPdoomPil();
+        } else {
+            window.addEventListener("load", toonPdoomPil, { once: true });
+        }
 
         pdoomPil.querySelector(".pdoom-pil-sluit").addEventListener("click", function () {
             pdoomPil.hidden = true;
@@ -1743,19 +1755,10 @@ document.addEventListener("DOMContentLoaded", function () {
 // ook opent zonder internet en bezoekers het op hun beginscherm kunnen zetten. Op een gewone
 // http-pagina laat de browser dit niet toe, vandaar de controle.
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    // Neemt een nieuwe service worker het over van een oude, dan staat er misschien nog een
-    // oude versie van de bestanden op het scherm: één keer herladen haalt de nieuwe binnen.
-    // Bij het allereerste bezoek is er nog geen oude, dan wordt er niets herladen.
-    const hadAlEenServiceWorker = Boolean(navigator.serviceWorker.controller);
-    let alHerladen = false;
-
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (hadAlEenServiceWorker && !alHerladen) {
-            alHerladen = true;
-            location.reload();
-        }
-    });
-
+    // Geen automatische herlaadbeurt meer als een nieuwe service worker het overneemt: dat gaf een
+    // harde refresh vlak na het openen. Het is ook niet nodig, want sw.js haalt pagina's altijd eerst
+    // van het net, en index.html laadt de css en js met een nieuw versienummer (?v=...). Wie de site
+    // opent, krijgt dus meteen de nieuwste versie, zonder dat de pagina zichzelf herlaadt.
     window.addEventListener("load", function () {
         navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(function (fout) {
             console.warn("Service worker niet geregistreerd:", fout);

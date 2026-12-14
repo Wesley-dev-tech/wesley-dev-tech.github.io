@@ -2005,7 +2005,7 @@ html.modal-is-open {
     line-height: 1;
 }
 
-/* Zwevende pil naar de stemming van P-Doom: verschijnt samen met de pagina, rechtsboven net
+/* Zwevende pil naar de stemming van P-Doom: vliegt binnen zodra de pagina is ingeladen, rechtsboven net
    onder de header, en blijft in beeld, ook tijdens het scrollen. Huisstijl (koperen rand,
    klokicoon, mono-ondertitel) aangekleed in het thema van P-Doom: een rood signaalpuntje dat
    pulseert, en om de paar seconden veert de pil even op en zendt hij rode golven uit. Eronder een kleine link naar mijn verhaal
