@@ -1278,6 +1278,32 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Terug- of vooruitknop: venster openen, wisselen of sluiten volgens het adres
+    // Zwevende pil naar de stemming van P-Doom. Wie hem wegklikt, ziet hem niet meer terug
+    // (onthouden in localStorage). De kleine link eronder gaat naar mijn verhaal op LinkedIn.
+    const pdoomPil = document.querySelector("#pdoom-pil");
+    const PDOOM_PIL_WEG = "pdoomPilWeg";
+    let pdoomPilWeggeklikt = false;
+
+    try {
+        pdoomPilWeggeklikt = localStorage.getItem(PDOOM_PIL_WEG) === "1";
+    } catch (fout) {
+        pdoomPilWeggeklikt = false;
+    }
+
+    if (pdoomPil && !pdoomPilWeggeklikt) {
+        pdoomPil.hidden = false;
+
+        pdoomPil.querySelector(".pdoom-pil-sluit").addEventListener("click", function () {
+            pdoomPil.hidden = true;
+
+            try {
+                localStorage.setItem(PDOOM_PIL_WEG, "1");
+            } catch (fout) {
+                // Geen opslag beschikbaar: dan is hij alleen voor dit bezoek weg
+            }
+        });
+    }
+
     window.addEventListener("popstate", function () {
         const kaart = kaartVanAnker(window.location.hash);
 

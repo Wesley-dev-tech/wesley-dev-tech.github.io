@@ -250,5 +250,12 @@ const TAAL_NL = {
     "footer.rechten": "Alle rechten voorbehouden",
     "footer.bijgewerkt": "Laatst bijgewerkt op",
     "footer.naarBoven": "Terug naar boven",
+
+    // Zwevende pil naar de stemming van P-Doom
+    "pdoom.label": "Stem mee op P-Doom",
+    "pdoom.titel": "Wordt AI het einde van de mensheid?",
+    "pdoom.sub": "Breng je stem uit op p-doom.be",
+    "pdoom.sluit": "Sluiten",
+    "pdoom.project": "Lees het verhaal op LinkedIn",
     "datum.locale": "nl-BE"
 };
