@@ -1533,7 +1533,8 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
    Zo krijgt het de koperkleur van het icoonvak, in beide thema's, en schaalt het mee met de
    lettergrootte van het vak (kaart en detailvenster), net als de andere iconen. */
 .project-icon .icon-jiri,
-.project-icon .icon-bloei {
+.project-icon .icon-bloei,
+.project-icon .icon-p-doom {
     display: block;
     width: 1.2em;
     height: 1.2em;
@@ -1548,6 +1549,11 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
 .project-icon .icon-bloei {
     -webkit-mask: url("images/icons/bloei.svg") center / contain no-repeat;
     mask: url("images/icons/bloei.svg") center / contain no-repeat;
+}
+
+.project-icon .icon-p-doom {
+    -webkit-mask: url("images/icons/p-doom.svg") center / contain no-repeat;
+    mask: url("images/icons/p-doom.svg") center / contain no-repeat;
 }
 
 /* Ruimte voor twee titelregels, zodat de teasers overal op dezelfde hoogte beginnen */

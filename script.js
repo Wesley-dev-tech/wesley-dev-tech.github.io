@@ -482,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // (afbeelding en afbeeldingLicht); een naam die in beide
     // talen gelijk is (zoals "Polestar 6"), mag gewoon tekst blijven.
     // icoon: een icoon van Font Awesome (fa-...) of een eigen icoon uit style.css (icon-..., zoals
-    // icon-jiri en icon-bloei: het logo van de app, in het koper van het icoonvak).
+    // icon-jiri, icon-bloei en icon-p-doom: het logo van de app, in het koper van het icoonvak).
     const projecten = [
         {
             titel: "Polestar 6",
@@ -744,7 +744,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     + "Stuur me een bericht via het contactformulier hieronder, via WhatsApp of "
                     + "via Messenger: ze is volledig gratis."
             },
-            tags: ["HTML", "CSS", "JavaScript", "Vite", "PWA"],
+            tags: ["HTML", "CSS", "JavaScript", "IndexedDB", "PWA"],
             demo: "https://bloei-demo.vercel.app/#/vandaag",
             afbeelding: "images/bloei-app-v5-dark.webp",
             afbeeldingLicht: "images/bloei-app-v5-light.webp",
@@ -834,6 +834,57 @@ document.addEventListener("DOMContentLoaded", function () {
             demo: "https://angular-app-china.vercel.app/",
             afbeelding: "images/jiri.webp",
             code: "https://github.com/Wesley-dev-tech/angular-app-china"
+        },
+        {
+            titel: "P-Doom",
+            slug: "p-doom",
+            teaser: {
+                en: "How much time do humans have left against AI? Together with my classmates and our teacher, I built the countdown clock.",
+                nl: "Hoeveel tijd heeft de mens nog tegen AI? Samen met mijn klasgenoten en onze docent bouwde ik de aftelklok."
+            },
+            icoon: "icon-p-doom",
+            beschrijving: {
+                en: "How much time do humans have left against AI? P-Doom is the countdown clock that works "
+                    + "it out. This isn't a solo project but a joint initiative by our teacher and our whole "
+                    + "Full stack & AI automation developer class at SyntraPXL, and everyone did their part. "
+                    + "Mine: I worked on the functional and technical exploration of the platform, with a focus"
+                    + " on self-explanatory navigation and results you can understand at a glance. After all, a"
+                    + " clock nobody can read doesn't warn anybody. A pipeline collects news from RSS, arXiv "
+                    + "and Hacker News, throws out the duplicates, groups related stories into events and has a"
+                    + " language model score every event three times, independently. From those scores, a Cox "
+                    + "competing-risks model calculates four futures for the next ten years, from 'Menselijke "
+                    + "Regie' (human control) to p(doom), and together they always add up to exactly 100%. As a"
+                    + " former accountant, I can't help but love that. The public gets a say too: one tap on JA"
+                    + " or NEE and a Bayesian model factors your opinion into the public clock. Look under the "
+                    + "hood and you fly in 3D over a Three.js landscape of hills and beacons, one beacon for "
+                    + "every event. The backend was built with Node and Express, and the live site itself runs "
+                    + "on a PHP version of the same API, both using SQLite. Search is hybrid: by keyword and by"
+                    + " meaning. Our teacher hosts the whole thing on p-doom.be. How much time we have left "
+                    + "changes from day to day. Enough to finish the course, we hope.",
+                nl: "Hoeveel tijd heeft de mens nog tegen AI? P-Doom is de aftelklok die het uitrekent. Dit "
+                    + "is geen soloproject maar een gezamenlijk initiatief van onze docent en onze hele klas "
+                    + "van de opleiding Full stack & AI automation developer bij SyntraPXL, en iedereen heeft "
+                    + "er zijn steentje aan bijgedragen. Het mijne: ik werkte mee aan de functionele en "
+                    + "technische verkenning van het platform, met de focus op een navigatie die voor zich "
+                    + "spreekt en resultaten die je in één oogopslag begrijpt. Want een klok die niemand kan "
+                    + "lezen, waarschuwt ook niemand. Een pipeline haalt nieuws op via RSS, arXiv en Hacker "
+                    + "News, gooit de dubbels eruit, groepeert verwante berichten tot gebeurtenissen en laat "
+                    + "een taalmodel elke gebeurtenis drie keer onafhankelijk beoordelen. Op basis van die "
+                    + "scores rekent een competing-risksmodel van Cox vier toekomsten uit voor de komende tien "
+                    + "jaar, van 'Menselijke Regie' tot p(doom), en samen komen ze altijd exact op 100% uit. "
+                    + "Als ex-boekhouder kan ik daar alleen maar van genieten. Ook het publiek heeft een stem: "
+                    + "één tik op JA of NEE en een bayesiaans model rekent je mening mee in de publieksklok. "
+                    + "Wie onder de motorkap kijkt, vliegt in 3D over een met Three.js gebouwd landschap van "
+                    + "heuvels en bakens, één baken per gebeurtenis. De backend is geschreven in Node en "
+                    + "Express, en de live site zelf draait op een PHP-versie van dezelfde API, allebei met "
+                    + "SQLite. Zoeken gaat hybride: op trefwoord en op betekenis. Onze docent host het geheel "
+                    + "op p-doom.be. Hoeveel tijd we nog hebben, verschilt van dag tot dag. Genoeg om de "
+                    + "opleiding af te maken, hopen we."
+            },
+            tags: ["JavaScript", "Node.js", "Express.js", "SQLite", "REST API", "Three.js"],
+            demo: "https://p-doom.be/",
+            afbeelding: "images/p-doom.webp",
+            code: "https://github.com/Wesley-dev-tech/pdoom"
         },
     ];
 
