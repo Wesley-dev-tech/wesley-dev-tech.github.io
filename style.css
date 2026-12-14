@@ -2024,7 +2024,7 @@ html.modal-is-open {
     gap: 6px;
     max-width: calc(100vw - 40px);
     transition: top .3s ease;
-    animation: pdoom-pil-in .4s ease-out both;
+    animation: pdoom-pil-in .8s cubic-bezier(.2, .8, .3, 1) both;
 }
 
 .pdoom-pil[hidden] {
@@ -2037,7 +2037,7 @@ html.modal-is-open {
 
 .pdoom-pil-rij {
     position: relative;
-    animation: pdoom-pil-veer 7s ease-in-out 1s infinite;
+    animation: pdoom-pil-veer 3s ease-in-out 1s infinite;
 }
 
 .pdoom-pil-hoofd {
@@ -2068,7 +2068,7 @@ html.modal-is-open {
     content: "";
     opacity: 0;
     pointer-events: none;
-    animation: pdoom-pil-golf 7s ease-out 1s infinite;
+    animation: pdoom-pil-golf 3s ease-out 1s infinite;
 }
 
 .pdoom-pil-hoofd::after {
@@ -2180,53 +2180,69 @@ html.modal-is-open {
     color: var(--accent);
 }
 
+/* Invliegen bij het openen: de pil komt van onder de header naar beneden gevlogen, schiet een
+   klein beetje door en veert terug op zijn plaats. Bewust van boven en niet van rechts: iets
+   dat rechts buiten beeld staat, laat een gsm de pagina uitzoomen (zie de header). */
 @keyframes pdoom-pil-in {
-    from {
+    0% {
         opacity: 0;
-        transform: translateY(-8px);
+        transform: translateY(-160%) scale(.92);
     }
 
-    to {
+    55% {
+        opacity: 1;
+        transform: translateY(10%) scale(1.02);
+    }
+
+    75% {
+        transform: translateY(-4%);
+    }
+
+    90% {
+        transform: translateY(2%);
+    }
+
+    100% {
         opacity: 1;
         transform: none;
     }
 }
 
-/* Om de 7 seconden: even opveren (het eerste stukje van de cyclus), daarna stil */
+/* Om de 3 seconden: even opveren (het eerste stukje van de cyclus), daarna stil */
 @keyframes pdoom-pil-veer {
     0%,
-    12%,
+    28%,
     100% {
         transform: none;
     }
 
-    3% {
+    7% {
         transform: scale(1.08);
     }
 
-    6% {
+    14% {
         transform: scale(.97);
     }
 
-    9% {
+    21% {
         transform: scale(1.02);
     }
 }
 
 /* Een golf: een dunne rode lijn die van net buiten de pil naar buiten schuift, eerst opduikt
-   en dan vervaagt; de rest van de 7 seconden is het stil */
+   en dan vervaagt; de rest van de 3 seconden is het stil */
 @keyframes pdoom-pil-golf {
     0% {
         inset: -3px;
         opacity: 0;
     }
 
-    4% {
+    9% {
         inset: -7px;
         opacity: .85;
     }
 
-    18%,
+    42%,
     100% {
         inset: -22px;
         opacity: 0;
