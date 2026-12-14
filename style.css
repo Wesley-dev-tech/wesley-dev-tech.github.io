@@ -2015,14 +2015,15 @@ html.modal-is-open {
    houdt hij rekening met de veilige zone van de iPhone (statusbalk en camera-eiland). */
 .pdoom-pil {
     position: fixed;
-    top: calc(var(--header-height) + 10px);
-    right: 20px;
+    top: calc(var(--header-height) + 14px);
+    right: 32px;
     z-index: 9;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 6px;
-    max-width: calc(100vw - 40px);
+    /* Ruimte tussen de pil en de LinkedIn-knop, zoals bij assurio.be */
+    gap: 10px;
+    max-width: calc(100vw - 64px);
     transition: top .3s ease;
     animation: pdoom-pil-in .8s cubic-bezier(.2, .8, .3, 1) both;
 }
@@ -2044,15 +2045,23 @@ html.modal-is-open {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 16px 5px 5px;
-    border: 1px solid var(--accent);
+    gap: 10px;
+    padding: 6px 22px 6px 6px;
+    border: 1px solid var(--accent-hover);
     border-radius: 999px;
-    background: var(--bg-card);
-    box-shadow: 0 6px 18px var(--overlay);
-    color: var(--text-color);
+    /* Gevuld koper met een glanzende bovenkant, zoals een knop in de huisstijl maar opvallender */
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .06) 48%, rgba(0, 0, 0, .12) 100%),
+        var(--accent);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .35),
+        0 8px 22px var(--overlay),
+        0 0 26px color-mix(in srgb, var(--accent) 45%, transparent);
+    /* Tekst in de achtergrondkleur van het thema: donker op koper in het donkere thema,
+       licht op het diepere koper van het lichte thema (zoals de koperen knoppen) */
+    color: var(--bg-primary);
     text-decoration: none;
-    transition: border-color .2s;
+    transition: box-shadow .2s, filter .2s;
 }
 
 /* Het signaal: twee dunne rode lijnen die om de paar seconden vanuit de pil naar buiten pulseren
@@ -2077,8 +2086,12 @@ html.modal-is-open {
 
 .pdoom-pil-hoofd:hover,
 .pdoom-pil-hoofd:focus-visible {
-    border-color: var(--accent-hover);
-    color: var(--text-color);
+    color: var(--bg-primary);
+    filter: brightness(1.06);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .35),
+        0 8px 22px var(--overlay),
+        0 0 34px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .pdoom-pil-icoon {
@@ -2086,13 +2099,13 @@ html.modal-is-open {
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--border-color);
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     background: var(--bg-primary);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bg-primary) 70%, var(--accent));
     color: var(--accent);
-    font-size: .95rem;
+    font-size: 1.05rem;
 }
 
 .pdoom-pil-icoon .icon-p-doom {
@@ -2105,73 +2118,89 @@ html.modal-is-open {
 .pdoom-pil-tekst {
     display: flex;
     flex-direction: column;
+    gap: 2px;
     min-width: 0;
     line-height: 1.2;
 }
 
 .pdoom-pil-tekst strong {
-    font-size: .8rem;
-    font-weight: 600;
+    font-size: .9rem;
+    font-weight: 700;
 }
 
 .pdoom-pil-sub {
     display: flex;
     align-items: center;
-    gap: 5px;
-    color: var(--accent);
+    gap: 6px;
     font-family: var(--font-mono);
-    font-size: .66rem;
+    font-size: .7rem;
+    font-weight: 500;
     white-space: nowrap;
+    opacity: .85;
 }
 
-/* Rood signaalpuntje, zoals een opnamelampje dat aanstaat */
+/* Rood signaalpuntje, zoals een opnamelampje dat aanstaat; met een rand in de tekstkleur zodat
+   het ook op het koper goed te zien is */
 .pdoom-pil-sein {
     flex: none;
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--pdoom-rood);
+    box-shadow: 0 0 0 1.5px var(--bg-primary);
     animation: pdoom-pil-sein 1.6s ease-in-out infinite;
 }
 
-/* Sluitknop klein op de rand rechtsboven, zoals bij de pil van assurio.be */
+/* Sluitknop als rond knopje op de rand rechtsboven, zoals bij de pil van assurio.be */
 .pdoom-pil-sluit {
     position: absolute;
-    top: -7px;
-    right: -7px;
+    top: -9px;
+    right: -9px;
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     padding: 0;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-color);
     border-radius: 50%;
-    background: var(--bg-primary);
-    color: var(--text-muted);
-    font-size: .62rem;
-    transition: color .2s, border-color .2s;
+    background: var(--text-color);
+    box-shadow: 0 2px 8px var(--overlay);
+    color: var(--bg-primary);
+    font-size: .8rem;
+    transition: transform .2s;
 }
 
 .pdoom-pil-sluit:hover,
 .pdoom-pil-sluit:focus-visible {
-    border-color: var(--accent);
-    color: var(--accent);
+    transform: scale(1.1);
 }
 
+/* De LinkedIn-knop eronder: donker met een lichte rand, het LinkedIn-icoon in zijn eigen blauw */
 .pdoom-pil-project {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 10px;
+    gap: 7px;
+    padding: 5px 13px;
     border: 1px solid var(--border-strong);
     border-radius: 999px;
     background: var(--bg-card);
-    color: var(--text-muted);
-    font-size: .7rem;
+    box-shadow: 0 6px 16px var(--overlay);
+    color: var(--text-color);
+    font-size: .78rem;
+    font-weight: 500;
     text-decoration: none;
     transition: color .2s, border-color .2s;
+}
+
+.pdoom-pil-project .fa-linkedin {
+    color: #0a66c2;
+    font-size: .95rem;
+}
+
+:root:not([data-theme="light"]) .pdoom-pil-project .fa-linkedin {
+    color: #4d9de0;
 }
 
 .pdoom-pil-project:hover,
@@ -2217,7 +2246,7 @@ html.modal-is-open {
     }
 
     7% {
-        transform: scale(1.08);
+        transform: scale(1.05);
     }
 
     14% {
@@ -2262,24 +2291,40 @@ html.modal-is-open {
     }
 }
 
-/* Gsm: iets kleiner en dichter tegen de rand */
+/* Gsm: iets kleiner en dichter tegen de rand, maar nog altijd goed leesbaar */
 @media (max-width: 575.98px) {
     .pdoom-pil {
-        top: calc(var(--header-height) + 8px);
-        right: 12px;
-        max-width: calc(100vw - 24px);
+        top: calc(var(--header-height) + 12px);
+        right: 22px;
+        max-width: calc(100vw - 44px);
     }
 
     .site-header.is-verborgen ~ .pdoom-pil {
-        top: calc(env(safe-area-inset-top, 0px) + 8px);
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+    }
+
+    .pdoom-pil-hoofd {
+        gap: 8px;
+        padding: 5px 18px 5px 5px;
+    }
+
+    .pdoom-pil-icoon {
+        width: 30px;
+        height: 30px;
+        font-size: .95rem;
     }
 
     .pdoom-pil-tekst strong {
-        font-size: .76rem;
+        font-size: .8rem;
     }
 
     .pdoom-pil-sub {
-        font-size: .62rem;
+        font-size: .64rem;
+    }
+
+    .pdoom-pil-project {
+        padding: 4px 11px;
+        font-size: .72rem;
     }
 }
 
