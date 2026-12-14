@@ -2005,7 +2005,7 @@ html.modal-is-open {
     line-height: 1;
 }
 
-/* Zwevende pil naar de stemming van P-Doom: verschijnt 1 seconde na het laden, rechtsboven net
+/* Zwevende pil naar de stemming van P-Doom: verschijnt samen met de pagina, rechtsboven net
    onder de header, en blijft in beeld, ook tijdens het scrollen. Huisstijl (koperen rand,
    klokicoon, mono-ondertitel) aangekleed in het thema van P-Doom: een rood signaalpuntje dat
    pulseert, en om de paar seconden veert de pil even op en zendt hij rode golven uit. Eronder een kleine link naar mijn verhaal
@@ -2024,7 +2024,7 @@ html.modal-is-open {
     gap: 6px;
     max-width: calc(100vw - 40px);
     transition: top .3s ease;
-    animation: pdoom-pil-in .5s ease-out 1s both;
+    animation: pdoom-pil-in .4s ease-out both;
 }
 
 .pdoom-pil[hidden] {
@@ -2037,7 +2037,7 @@ html.modal-is-open {
 
 .pdoom-pil-rij {
     position: relative;
-    animation: pdoom-pil-veer 7s ease-in-out 2s infinite;
+    animation: pdoom-pil-veer 7s ease-in-out 1s infinite;
 }
 
 .pdoom-pil-hoofd {
@@ -2068,11 +2068,11 @@ html.modal-is-open {
     content: "";
     opacity: 0;
     pointer-events: none;
-    animation: pdoom-pil-golf 7s ease-out 2s infinite;
+    animation: pdoom-pil-golf 7s ease-out 1s infinite;
 }
 
 .pdoom-pil-hoofd::after {
-    animation-delay: 2.4s;
+    animation-delay: 1.4s;
 }
 
 .pdoom-pil-hoofd:hover,
