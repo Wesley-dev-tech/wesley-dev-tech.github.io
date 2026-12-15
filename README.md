@@ -40,7 +40,7 @@ The light theme uses warm off-white "paper" tones, near-black text and a deeper 
 
 All colors, radii and spacing live as CSS variables at the top of `style.css`. Type is set in Schibsted Grotesk, with IBM Plex Mono for small technical details such as section numbers, labels and the scrolling text bar.
 
-The CSS and JavaScript URLs in `index.html` (`style.css`, `lang/en.js`, `lang/nl.js`, `script.js` and `cv-pdf.js`) share one version query string (`?v=188`). Raise all of them together after a change so browsers load the new files. `sw.js` does not carry the version number: it only changes when its own list of files changes, because every change to `sw.js` installs a new service worker. The page never reloads itself when that happens; pages always come from the network first, so a visitor gets the newest version on the next open without a hard refresh. Leave the favicon URLs alone unless the icon itself changes: every new favicon URL makes Google start over before it shows the icon in search results.
+The CSS and JavaScript URLs in `index.html` (`style.css`, `lang/en.js`, `lang/nl.js`, `script.js` and `cv-pdf.js`) share one version query string (`?v=189`). Raise all of them together after a change so browsers load the new files. `sw.js` does not carry the version number: it only changes when its own list of files changes, because every change to `sw.js` installs a new service worker. The page never reloads itself when that happens; pages always come from the network first, so a visitor gets the newest version on the next open without a hard refresh. Leave the favicon URLs alone unless the icon itself changes: every new favicon URL makes Google start over before it shows the icon in search results.
 
 ## How to View
 
