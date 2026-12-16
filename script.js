@@ -912,7 +912,8 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             tags: ["Angular", "TypeScript", "Node.js", "Express.js", "MySQL", "REST API"],
             demo: "https://examen-accessdesk.vercel.app/",
-            afbeelding: "images/accessdesk.webp",
+            afbeelding: "images/accessdesk-dark.webp",
+            afbeeldingLicht: "images/accessdesk-light.webp",
             code: "https://github.com/Wesley-dev-tech/Examen_AccessDesk",
             // Alleen bij een examen: de score en de feedback van mijn docent (in het Engels vertaald)
             punten: "97 / 100",
