@@ -482,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // (afbeelding en afbeeldingLicht); een naam die in beide
     // talen gelijk is (zoals "Polestar 6"), mag gewoon tekst blijven.
     // icoon: een icoon van Font Awesome (fa-...) of een eigen icoon uit style.css (icon-..., zoals
-    // icon-jiri, icon-bloei en icon-p-doom: het logo van de app, in het koper van het icoonvak).
+    // icon-jiri, icon-bloei, icon-p-doom en icon-accessdesk: het logo van de app, in het koper van het icoonvak).
     const projecten = [
         {
             titel: "Polestar 6",
@@ -886,6 +886,44 @@ document.addEventListener("DOMContentLoaded", function () {
             afbeelding: "images/p-doom.webp",
             code: "https://github.com/Wesley-dev-tech/pdoom"
         },
+        {
+            titel: { en: "Exam: AccessDesk", nl: "Examen AccessDesk" },
+            slug: "examen-accessdesk",
+            teaser: {
+                en: "A fictional badge system for a datacenter, and my exam. Access granted: 97 out of 100.",
+                nl: "Een fictief badgesysteem voor een datacenter, en mijn examen. Toegang verleend: 97 op 100."
+            },
+            icoon: "icon-accessdesk",
+            beschrijving: {
+                en: "My exam for the Backend & data fundamentals module: AccessDesk, a fictional badge system "
+                    + "for a datacenter with ten sites. A REST API in Express with a MySQL database, and an Angular "
+                    + "app with five roles, each with its own rights. On the login screen you walk down an animated "
+                    + "3D server aisle, drawn in SVG. For this demo the database runs on Supabase and the API and "
+                    + "the app are on Vercel; every night the test data comes back. Log in with the password "
+                    + "Datacenter2026 and one of the five roles: superadmin@datacenter.test, noc@datacenter.test, "
+                    + "security@datacenter.test, client@veldkamp.test or jan.smets@veldkamp.test.",
+                nl: "Mijn examen voor de module Backend & data fundamentals: AccessDesk, een fictief badgesysteem "
+                    + "voor een datacenter met tien vestigingen. Een REST API in Express met een MySQL-database, en "
+                    + "een Angular-app met vijf rollen die elk hun eigen rechten hebben. Op het loginscherm loop je "
+                    + "door een geanimeerde servergang in 3D, getekend in SVG. Voor deze demo draait de database op "
+                    + "Supabase en staan de API en de app op Vercel; elke nacht keert de testdata terug. Log in met "
+                    + "het wachtwoord Datacenter2026 en een van de vijf rollen: superadmin@datacenter.test, "
+                    + "noc@datacenter.test, security@datacenter.test, client@veldkamp.test of jan.smets@veldkamp.test."
+            },
+            tags: ["Angular", "TypeScript", "Node.js", "Express.js", "MySQL", "REST API"],
+            demo: "https://examen-accessdesk.vercel.app/",
+            afbeelding: "images/accessdesk.webp",
+            code: "https://github.com/Wesley-dev-tech/Examen_AccessDesk",
+            // Alleen bij een examen: de score en de feedback van mijn docent (in het Engels vertaald)
+            punten: "97 / 100",
+            feedback: {
+                en: "What creativity! The animated 3D SVG server aisle on the screen! Wow 😉 Time to rest "
+                    + "and let it all sink in now 😉 you have earned it. Enjoy the holidays and see you next year!",
+                nl: "Wat een creativiteit! De geanimeerde 3D-SVG-servergang op het scherm! Amaaai zenne 😉 "
+                    + "Tijd om wat te rusten en te laten bezinken nu 😉 je hebt het verdiend. Geniet van de "
+                    + "feesten en tot volgend jaar!"
+            }
+        },
     ];
 
     const projectLijst = document.querySelector("#project-list");
@@ -1201,7 +1239,7 @@ document.addEventListener("DOMContentLoaded", function () {
         beoordeling.hidden = !project.punten;
         if (project.punten) {
             beoordeling.querySelector(".project-modal-score").textContent = project.punten;
-            beoordeling.querySelector("blockquote").textContent = inTaal(project.feedback);
+            toonFeedback(beoordeling.querySelector("blockquote"), inTaal(project.feedback));
         }
 
         // Pijltjes: in de volgorde van de kaarten (dus ook na sorteren), niet rond aan de uiteinden
@@ -1223,6 +1261,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function adresMet(anker) {
         return window.location.pathname + window.location.search + anker;
+    }
+
+    // De feedback staat cursief, maar een emoji heeft geen cursieve versie: de browser zou hem
+    // schuin trekken en dan ziet hij er vervormd uit. Daarom krijgt elke emoji een eigen span
+    // die rechtop blijft (style.css). De rest van de tekst blijft gewone tekst, nooit HTML.
+    function toonFeedback(citaat, tekst) {
+        const emoji = /(\p{Extended_Pictographic}\uFE0F?)/u;
+        const stukken = tekst.split(emoji).map(function (stuk) {
+            if (!emoji.test(stuk)) {
+                return document.createTextNode(stuk);
+            }
+            const span = document.createElement("span");
+            span.className = "emoji";
+            span.textContent = stuk;
+            return span;
+        });
+        citaat.replaceChildren(...stukken);
     }
 
     function kaartVanAnker(anker) {

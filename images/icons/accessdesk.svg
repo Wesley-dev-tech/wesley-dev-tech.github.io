@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 3 22 26">
+  <!-- Het beeldmerk van AccessDesk (public/favicon.svg in de repo van de app), hier in één kleur:
+       de badge met de drie lijntjes en het lampje. Het marineblauwe vlak eromheen is weg:
+       het icoonvak is hier het kader. Het lampje is vol, de lijntjes iets lichter, zodat het eruit springt.
+       style.css gebruikt dit als masker en kleurt het in het koper van het icoonvak. -->
+  <rect x="8.75" y="4.75" width="14.5" height="22.5" rx="3" fill="none" stroke="#000" stroke-width="3"/>
+  <g opacity=".6">
+    <rect x="12.5" y="8.5" width="7" height="3" rx="1.5"/>
+    <rect x="12" y="14" width="8" height="3" rx="1.5"/>
+    <rect x="12" y="19" width="5" height="3" rx="1.5"/>
+  </g>
+  <circle cx="19.5" cy="22.5" r="2.25"/>
+</svg>

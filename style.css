@@ -1537,7 +1537,8 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
    lettergrootte van het vak (kaart en detailvenster), net als de andere iconen. */
 .project-icon .icon-jiri,
 .project-icon .icon-bloei,
-.project-icon .icon-p-doom {
+.project-icon .icon-p-doom,
+.project-icon .icon-accessdesk {
     display: block;
     width: 1.2em;
     height: 1.2em;
@@ -1558,6 +1559,11 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
 .pdoom-pil-icoon .icon-p-doom {
     -webkit-mask: url("images/icons/p-doom.svg") center / contain no-repeat;
     mask: url("images/icons/p-doom.svg") center / contain no-repeat;
+}
+
+.project-icon .icon-accessdesk {
+    -webkit-mask: url("images/icons/accessdesk.svg") center / contain no-repeat;
+    mask: url("images/icons/accessdesk.svg") center / contain no-repeat;
 }
 
 /* Ruimte voor twee titelregels, zodat de teasers overal op dezelfde hoogte beginnen */
@@ -1887,6 +1893,11 @@ html.modal-is-open {
 .project-modal-grade blockquote {
     margin: 0;
     font-style: italic;
+}
+
+/* Een emoji rechtop houden in de cursieve feedback (zie toonFeedback in script.js) */
+.project-modal-grade blockquote .emoji {
+    font-style: normal;
 }
 
 .project-modal-grade blockquote::before { content: "\201C"; }
