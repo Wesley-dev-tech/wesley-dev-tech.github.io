@@ -1413,9 +1413,17 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     display: none;
 }
 
-/* Eén volle kaart en een stuk van de volgende. Afgerond op hele pixels: de carrousel draait
-   rond door kaarten te verhuizen en even ver mee te scrollen, en scrollen kan alleen per hele
-   pixel. Met een halve pixel (bv. 331,5px) zou de rij dan telkens een beetje verspringen.
+/* In de carrousel geen fade-in per kaart: de kaarten schuiven er zelf in, en de kopieën
+   (zie script.js) moeten er exact uitzien als de echte kaarten */
+.is-swipeable > .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+/* Eén volle kaart en een stuk van de volgende. Afgerond op hele pixels: de carrousel springt
+   na een ronde onzichtbaar terug (zie script.js), en scrollen kan alleen per hele pixel. Met
+   een halve pixel (bv. 331,5px) zou de rij dan een beetje verspringen.
    Browsers zonder round() houden de eerste breedte. */
 .is-swipeable > * {
     flex: 0 0 min(85%, 340px);
@@ -1488,6 +1496,13 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
 /* De kolommen hebben d-flex (met !important); zonder deze regel wint die van [hidden] */
 .project-list > [hidden] {
     display: none !important;
+}
+
+/* Geen grijs vlak over een kaart als je hem aanraakt: iOS (en Chrome op Android) tonen dat
+   standaard bij alles wat je kunt aantikken, ook als je de carrousel alleen wilt vegen.
+   De eigenschap wordt geërfd, dus dit geldt voor de kaarten en alles erin. */
+.project-list {
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* Een onvolledige pagina staat in het midden, net als bij de vaardigheden */
