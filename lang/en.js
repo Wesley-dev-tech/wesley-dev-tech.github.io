@@ -20,6 +20,8 @@ const TAAL_EN = {
 
     // Projecten
     "project.screenshot": "Screenshot of ",
+    // Paginanummers op desktop ({pagina} vult script.js in)
+    "projects.paginaLabel": "Project page {pagina}",
 
     // Contactformulier
     "form.bezig": "Sending...",

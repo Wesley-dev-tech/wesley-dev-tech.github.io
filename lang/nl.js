@@ -171,6 +171,7 @@ const TAAL_NL = {
     "projects.vorige": "Vorige",
     "projects.volgendeLabel": "Volgende projectpagina",
     "projects.volgende": "Volgende",
+    "projects.paginaLabel": "Projectpagina {pagina}",
     "project.screenshot": "Screenshot van ",
     "modal.sluiten": "Sluiten",
     "modal.vorige": "Vorig project",

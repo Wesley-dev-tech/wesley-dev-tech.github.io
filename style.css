@@ -1398,7 +1398,7 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     color: var(--text-color);
 }
 
-/* Mobiel: veegbare rij voor de projecten; script.js zet deze klasse */
+/* Mobiel: veegbare rij voor de projecten die rond blijft draaien; script.js zet deze klasse */
 .is-swipeable {
     display: flex;
     flex-wrap: nowrap;
@@ -1413,14 +1413,19 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     display: none;
 }
 
-/* Eén volle kaart en een stuk van de volgende */
+/* Eén volle kaart en een stuk van de volgende. Afgerond op hele pixels: de carrousel draait
+   rond door kaarten te verhuizen en even ver mee te scrollen, en scrollen kan alleen per hele
+   pixel. Met een halve pixel (bv. 331,5px) zou de rij dan telkens een beetje verspringen.
+   Browsers zonder round() houden de eerste breedte. */
 .is-swipeable > * {
     flex: 0 0 min(85%, 340px);
+    flex-basis: round(down, min(85%, 340px), 1px);
     width: min(85%, 340px);
+    width: round(down, min(85%, 340px), 1px);
     scroll-snap-align: start;
 }
 
-/* Vorige- en Volgende-knoppen van de projecten */
+/* Paginering van de projecten op desktop: Vorige, paginanummers en Volgende */
 .pager {
     display: flex;
     flex-wrap: wrap;
@@ -1438,6 +1443,33 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
 .pager .btn:disabled {
     cursor: not-allowed;
     opacity: .4;
+}
+
+.project-pages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Vierkante knop per pagina, even hoog als Vorige en Volgende */
+.pager .project-page {
+    width: 52px;
+    padding: 0;
+    font-family: var(--font-mono);
+}
+
+/* De huidige pagina in koper, zoals de actieve taal in de header */
+.pager .project-page[aria-current="page"] {
+    --bs-btn-color: var(--bg-primary);
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: var(--bg-primary);
+    --bs-btn-hover-bg: var(--accent-hover);
+    --bs-btn-hover-border-color: var(--accent-hover);
+    --bs-btn-active-color: var(--bg-primary);
+    --bs-btn-active-bg: var(--accent-hover);
+    --bs-btn-active-border-color: var(--accent-hover);
 }
 
 /* Verschijnen bij scrollen */
