@@ -954,160 +954,268 @@ document.addEventListener("DOMContentLoaded", function () {
     const projectKaarten = projecten.map(maakProjectkaart);
     let huidigeProjectpagina = 1;
 
-    // Carrousel op mobiel die rond blijft draaien: na het laatste project komt weer het eerste,
-    // en voor het eerste staat het laatste. De rij bevat de projecten drie keer: een kopie, de
-    // echte kaarten en nog een kopie. Je veegt dus altijd vrij door, minstens een volle ronde
-    // naar links of naar rechts. Pas als de carrousel helemaal stilstaat (geen vinger meer, geen
-    // naglijden en precies op een kaart) en je in een kopie staat, springt hij één ronde terug
-    // naar dezelfde kaart bij de echte projecten. Die ziet er exact hetzelfde uit en staat
-    // exact even ver, dus op het scherm verandert er niets. Tijdens het vegen raakt de code de
-    // carrousel niet aan: dat gaf op de iPhone schokken.
+    // Carrousel op mobiel die eindeloos rond blijft draaien, in beide richtingen. Hij gebruikt
+    // geen scrollbalk (die heeft altijd een begin en een einde) maar een positie in kaarten:
+    // 0 is het eerste project, 1 het tweede, en na het laatste project komt gewoon weer het
+    // eerste. Elke kaart krijgt een transform naar haar plaats in die cirkel; een kaart die
+    // rechts uit de rij gaat, komt links buiten beeld weer binnen. Vegen, naglijden en vastklikken
+    // op een kaart doet dit script zelf, met transforms die de gsm vlot tekent.
+    let carrouselStand = 0;
+    let carrouselAnimatie = null;
+    let carrouselSleep = null;
+    let klikNegerenTot = 0;
+    let wielTimer = null;
 
-    function isKopie(kaart) {
-        return kaart.classList.contains("project-kopie");
+    function carrouselActief() {
+        return mobieleWeergave.matches;
     }
 
-    function origineelVan(kaart) {
-        return isKopie(kaart)
-            ? projectKaarten.find(function (projectkaart) {
-                return projectkaart.dataset.order === kaart.dataset.order;
-            })
-            : kaart;
+    // Rest na deling die ook voor negatieve getallen tussen 0 en het aantal valt
+    function inRonde(getal) {
+        const aantal = projectKaarten.length;
+        return ((getal % aantal) + aantal) % aantal;
     }
 
-    // Kopie van een kaart: zichtbaar, maar niet voor schermlezers en niet met Tab bereikbaar,
-    // zodat die elk project maar één keer tegenkomen
-    function maakKopie(kaart) {
-        const kopie = kaart.cloneNode(true);
-
-        kopie.classList.add("project-kopie");
-        kopie.classList.remove("scroll-reveal");
-        kopie.hidden = false;
-        kopie.setAttribute("aria-hidden", "true");
-        kopie.querySelector(".project-open").tabIndex = -1;
-
-        return kopie;
+    // Breedte van één kaart, met de ruimte ertussen
+    function kaartBreedte() {
+        return projectKaarten[0].getBoundingClientRect().width;
     }
 
-    function verwijderKopieen() {
-        projectLijst.querySelectorAll(".project-kopie").forEach(function (kopie) {
-            kopie.remove();
+    // Elke kaart op haar plaats zetten: links van de kaart vooraan ligt er één buiten beeld klaar
+    // (tijdens het vegen twee), de rest staat rechts. Zo wisselt een kaart altijd buiten beeld
+    // van kant, ver rechts of links naast de rij.
+    function tekenCarrousel() {
+        const aantal = projectKaarten.length;
+        const breedte = kaartBreedte();
+
+        projectKaarten.forEach(function (kaart, index) {
+            let plaats = inRonde(index - carrouselStand);
+
+            if (plaats > aantal - 2) {
+                plaats -= aantal;
+            }
+            kaart.style.transform = "translate3d(" + ((plaats - index) * breedte) + "px, 0, 0)";
         });
     }
 
-    // Hoe ver de carrousel moet scrollen om deze kaart vooraan te zetten (scroll-snap-align: start)
-    function carrouselPositie(kaart) {
-        return kaart.getBoundingClientRect().left
-            - projectLijst.firstElementChild.getBoundingClientRect().left;
-    }
-
-    // Breedte van één kaart en van één volle ronde in de carrousel
-    function carrouselStap() {
-        return carrouselPositie(projectLijst.children[1]);
-    }
-
-    function carrouselRonde() {
-        return carrouselPositie(projectKaarten[0]);
-    }
-
-    function heeftKopieen() {
-        return projectLijst.firstElementChild !== null && isKopie(projectLijst.firstElementChild);
-    }
-
-    // Het echte project dat nu vooraan in de carrousel staat
-    function huidigeCarrouselkaart() {
-        if (!heeftKopieen()) {
-            return projectKaarten[0];
+    function stopCarrouselAnimatie() {
+        if (carrouselAnimatie !== null) {
+            cancelAnimationFrame(carrouselAnimatie);
+            carrouselAnimatie = null;
         }
-
-        const plaats = Math.round(projectLijst.scrollLeft / carrouselStap());
-        const kaarten = projectLijst.children;
-
-        return origineelVan(kaarten[Math.min(Math.max(plaats, 0), kaarten.length - 1)]);
     }
 
-    // De rij opbouwen: kopie, echte kaarten, kopie; met deze kaart vooraan.
-    // Op desktop zijn er geen kopieën.
-    function bouwCarrousel(kaartVooraan) {
-        verwijderKopieen();
+    // Op mobiel de carrousel tekenen, op desktop alle transforms weg (paginering)
+    function werkCarrouselBij() {
+        stopCarrouselAnimatie();
+        clearTimeout(wielTimer);
+        carrouselSleep = null;
 
-        if (!mobieleWeergave.matches) {
+        if (carrouselActief()) {
+            tekenCarrousel();
+        } else {
+            projectKaarten.forEach(function (kaart) {
+                kaart.style.removeProperty("transform");
+            });
+        }
+    }
+
+    // Zacht naar een stand schuiven (vertragend op het einde). Daarna de stand terugbrengen
+    // tussen 0 en het aantal projecten: op het scherm verandert dat niets, en zo kan je
+    // eindeloos verder vegen.
+    function schuifCarrouselNaar(doel) {
+        stopCarrouselAnimatie();
+
+        const begin = carrouselStand;
+        const afstand = doel - begin;
+
+        if (afstand === 0 || voorkeurMinderBeweging.matches) {
+            carrouselStand = inRonde(doel);
+            tekenCarrousel();
             return;
         }
 
-        projectLijst.prepend(...projectKaarten.map(maakKopie));
-        projectLijst.append(...projectKaarten.map(maakKopie));
-        projectLijst.scrollTo({ left: carrouselPositie(kaartVooraan), behavior: "instant" });
+        const duur = Math.min(600, 260 + Math.abs(afstand) * 110);
+        const start = performance.now();
+
+        function stap(nu) {
+            const tijd = Math.min((nu - start) / duur, 1);
+
+            carrouselStand = begin + afstand * (1 - Math.pow(1 - tijd, 3));
+            if (tijd < 1) {
+                tekenCarrousel();
+                carrouselAnimatie = requestAnimationFrame(stap);
+            } else {
+                carrouselAnimatie = null;
+                carrouselStand = inRonde(doel);
+                tekenCarrousel();
+            }
+        }
+
+        carrouselAnimatie = requestAnimationFrame(stap);
     }
 
-    // De kopieën krijgen dezelfde hoogte als hun echte kaart (zie maakKaartenEvenHoog)
-    function werkKopieenBij() {
-        projectLijst.querySelectorAll(".project-kopie").forEach(function (kopie) {
-            const kaart = origineelVan(kopie);
+    // De stand van deze kaart die het dichtst bij de huidige stand ligt (de korte weg rond)
+    function standVan(kaart) {
+        const index = projectKaarten.indexOf(kaart);
+        const aantal = projectKaarten.length;
 
-            ["--kaart-hoogte", "--tags-hoogte"].forEach(function (eigenschap) {
-                kopie.style.setProperty(eigenschap, kaart.style.getPropertyValue(eigenschap));
-            });
-        });
+        return index + aantal * Math.round((carrouselStand - index) / aantal);
     }
 
-    // Staat de carrousel in een kopie, één ronde terugspringen naar de echte kaarten.
-    // behavior "instant", want .is-swipeable scrolt anders zacht naar de nieuwe positie.
-    function springNaarEchteKaarten(kaart) {
-        const ronde = carrouselRonde();
-        const kaarten = Array.from(projectLijst.children);
-        const plaats = kaarten.indexOf(kaart);
+    // Deze kaart vooraan zetten: meteen, of met een zachte beweging
+    function toonInCarrousel(kaart, zacht) {
+        if (!carrouselActief()) {
+            return;
+        }
 
-        if (plaats < projectKaarten.length) {
-            projectLijst.scrollTo({ left: projectLijst.scrollLeft + ronde, behavior: "instant" });
-        } else if (plaats >= 2 * projectKaarten.length) {
-            projectLijst.scrollTo({ left: projectLijst.scrollLeft - ronde, behavior: "instant" });
+        if (zacht) {
+            schuifCarrouselNaar(standVan(kaart));
+        } else {
+            stopCarrouselAnimatie();
+            carrouselStand = inRonde(standVan(kaart));
+            tekenCarrousel();
         }
     }
 
-    // Wachten tot de carrousel stilstaat: 200ms geen scroll, geen vinger, en precies op een kaart
-    // (anders is de snap nog bezig; dan nog eens kijken, hoogstens tien keer). Dan pas eventueel
-    // terugspringen.
-    let carrouselTimer = null;
-    let vingerOpCarrousel = false;
-
-    function naHetVegen(poging) {
-        const nummer = typeof poging === "number" ? poging : 0;
-
-        clearTimeout(carrouselTimer);
-        carrouselTimer = setTimeout(function () {
-            if (!mobieleWeergave.matches || vingerOpCarrousel || !heeftKopieen()) {
-                return;
-            }
-
-            const plaats = projectLijst.scrollLeft / carrouselStap();
-            const kaart = projectLijst.children[Math.round(plaats)];
-
-            if (Math.abs(plaats - Math.round(plaats)) > 0.02) {
-                if (nummer < 10) {
-                    naHetVegen(nummer + 1);
-                }
-                return;
-            }
-
-            if (kaart) {
-                springNaarEchteKaarten(kaart);
-            }
-        }, 200);
+    // Het project dat nu vooraan in de carrousel staat
+    function huidigeCarrouselkaart() {
+        return projectKaarten[inRonde(Math.round(carrouselStand))];
     }
 
-    projectLijst.addEventListener("scroll", function () {
-        naHetVegen();
-    }, { passive: true });
-    projectLijst.addEventListener("touchstart", function () {
-        vingerOpCarrousel = true;
-        clearTimeout(carrouselTimer);
-    }, { passive: true });
-    ["touchend", "touchcancel"].forEach(function (soort) {
-        projectLijst.addEventListener(soort, function () {
-            vingerOpCarrousel = false;
-            naHetVegen();
-        }, { passive: true });
+    // Vegen met een vinger (of slepen met de muis). Verticaal scrollen blijft van de browser:
+    // style.css zet touch-action: pan-y, en zodra een beweging eerder verticaal dan horizontaal
+    // is, laat de carrousel ze los.
+    projectLijst.addEventListener("pointerdown", function (event) {
+        if (!carrouselActief() || !event.isPrimary || event.button !== 0) {
+            return;
+        }
+
+        stopCarrouselAnimatie();
+        klikNegerenTot = 0;
+        carrouselSleep = {
+            id: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            startStand: carrouselStand,
+            richting: null,
+            punten: [{ x: event.clientX, tijd: event.timeStamp }]
+        };
+    });
+
+    projectLijst.addEventListener("pointermove", function (event) {
+        const sleep = carrouselSleep;
+
+        if (!sleep || event.pointerId !== sleep.id) {
+            return;
+        }
+
+        const dx = event.clientX - sleep.startX;
+        const dy = event.clientY - sleep.startY;
+
+        if (sleep.richting === null) {
+            if (Math.abs(dx) < 6 && Math.abs(dy) < 6) {
+                return;
+            }
+
+            sleep.richting = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+            if (sleep.richting === "y") {
+                carrouselSleep = null;
+                schuifCarrouselNaar(Math.round(carrouselStand));
+                return;
+            }
+
+            try {
+                projectLijst.setPointerCapture(event.pointerId);
+            } catch (fout) {
+                // Zonder capture werkt vegen ook, zolang de vinger op de carrousel blijft
+            }
+        }
+
+        // Alleen de laatste 100ms bewaren, voor de snelheid bij het loslaten
+        sleep.punten.push({ x: event.clientX, tijd: event.timeStamp });
+        while (sleep.punten.length > 2 && event.timeStamp - sleep.punten[0].tijd > 100) {
+            sleep.punten.shift();
+        }
+
+        carrouselStand = sleep.startStand - dx / kaartBreedte();
+        tekenCarrousel();
+    });
+
+    // Loslaten: met de snelheid van de veeg verder glijden en vastklikken op een kaart.
+    // Een duidelijke veeg gaat altijd minstens één project verder, een harde veeg tot vijf.
+    function eindeVanSleep(event) {
+        const sleep = carrouselSleep;
+
+        if (!sleep || event.pointerId !== sleep.id) {
+            return;
+        }
+
+        carrouselSleep = null;
+
+        if (sleep.richting !== "x") {
+            return;
+        }
+
+        // Een veeg is geen tik: een klik vlak erna opent geen project
+        if (event.type === "pointerup") {
+            klikNegerenTot = event.timeStamp + 400;
+        }
+
+        const eerste = sleep.punten[0];
+        const laatste = sleep.punten[sleep.punten.length - 1];
+        const tijd = laatste.tijd - eerste.tijd;
+        const snelheid = tijd > 0 ? (laatste.x - eerste.x) / tijd : 0;
+        const vertrek = Math.round(sleep.startStand);
+        const verschoven = carrouselStand - sleep.startStand;
+        let doel = Math.round(carrouselStand - (snelheid * 150) / kaartBreedte());
+
+        if (doel === vertrek && (Math.abs(snelheid) > 0.3 || Math.abs(verschoven) > 0.15)) {
+            doel = vertrek + (verschoven > 0 || (verschoven === 0 && snelheid < 0) ? 1 : -1);
+        }
+        doel = Math.min(Math.max(doel, vertrek - 5), vertrek + 5);
+
+        schuifCarrouselNaar(doel);
+    }
+
+    projectLijst.addEventListener("pointerup", eindeVanSleep);
+    projectLijst.addEventListener("pointercancel", eindeVanSleep);
+
+    projectLijst.addEventListener("click", function (event) {
+        if (event.timeStamp < klikNegerenTot) {
+            klikNegerenTot = 0;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }
+    }, true);
+
+    // Horizontaal scrollen met een trackpad of muiswiel, bv. op een smal browservenster
+    projectLijst.addEventListener("wheel", function (event) {
+        if (!carrouselActief() || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
+            return;
+        }
+
+        event.preventDefault();
+        stopCarrouselAnimatie();
+
+        const pixels = event.deltaMode === 1 ? event.deltaX * 16 : event.deltaX;
+
+        carrouselStand += pixels / kaartBreedte();
+        tekenCarrousel();
+        clearTimeout(wielTimer);
+        wielTimer = setTimeout(function () {
+            schuifCarrouselNaar(Math.round(carrouselStand));
+        }, 120);
+    }, { passive: false });
+
+    // Met Tab naar een kaart die niet vooraan staat: de carrousel schuift ze mee in beeld
+    projectLijst.addEventListener("focusin", function (event) {
+        const kaart = event.target.closest("#project-list > *");
+
+        projectLijst.scrollLeft = 0;
+        if (kaart && carrouselActief() && document.documentElement.dataset.invoer === "toetsenbord") {
+            toonInCarrousel(kaart, true);
+        }
     });
 
     // naTaalwissel: alleen opnieuw sorteren (alfabetisch kan de volgorde in een andere taal
@@ -1115,8 +1223,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function werkProjectenBij(naTaalwissel) {
         const sortering = projectSortering.value;
         const vorigeKaart = naTaalwissel && mobieleWeergave.matches ? huidigeCarrouselkaart() : null;
-
-        verwijderKopieen();
 
         projectKaarten.sort(function (eerste, tweede) {
             if (sortering === "alphabetical") {
@@ -1136,8 +1242,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Na een nieuwe sortering terug naar de eerste pagina (of het eerste project)
         toonProjectpagina(1);
-        bouwCarrousel(vorigeKaart || projectKaarten[0]);
-        werkKopieenBij();
+        toonInCarrousel(vorigeKaart || projectKaarten[0], false);
     }
 
     function toonProjectpagina(pagina) {
@@ -1157,6 +1262,7 @@ document.addEventListener("DOMContentLoaded", function () {
         werkPaginanummersBij(aantalPaginas);
 
         projectPaginering.hidden = mobieleWeergave.matches || aantalPaginas <= 1;
+        werkCarrouselBij();
     }
 
     // Eén knop per pagina tussen Vorige en Volgende; de huidige pagina krijgt aria-current
@@ -1193,19 +1299,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Bij een taalwissel de teksten vervangen. Alfabetisch kan de volgorde veranderen
     // (bv. Crossword puzzle tegenover Kruiswoordraadsel); dan opnieuw sorteren.
-    // Anders de labels van de paginanummers vertalen en de kopieën in de carrousel opnieuw
-    // maken met de nieuwe teksten, bij hetzelfde project.
+    // Anders alleen de labels van de paginanummers vertalen.
     bijTaalwissel.push(function () {
-        const vorigeKaart = mobieleWeergave.matches ? huidigeCarrouselkaart() : null;
-
         projectKaarten.forEach(vulProjectteksten);
 
         if (projectSortering.value === "alphabetical") {
             werkProjectenBij(true);
         } else {
             werkPaginanummersBij(projectPaginanummers.children.length);
-            bouwCarrousel(vorigeKaart || projectKaarten[0]);
-            werkKopieenBij();
         }
     });
 
@@ -1231,13 +1332,10 @@ document.addEventListener("DOMContentLoaded", function () {
     mobieleWeergave.addEventListener("change", function () {
         if (mobieleWeergave.matches) {
             toonProjectpagina(huidigeProjectpagina);
-            bouwCarrousel(projectKaarten[(huidigeProjectpagina - 1) * kaartenPerPagina]);
-            werkKopieenBij();
+            toonInCarrousel(projectKaarten[(huidigeProjectpagina - 1) * kaartenPerPagina], false);
         } else {
             const kaart = huidigeCarrouselkaart();
 
-            verwijderKopieen();
-            projectLijst.scrollLeft = 0;
             toonProjectpagina(Math.floor(projectKaarten.indexOf(kaart) / kaartenPerPagina) + 1);
         }
     });
@@ -1281,7 +1379,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function maakAlleKaartenEvenHoog() {
         maakKaartenEvenHoog(projectKaarten);
-        werkKopieenBij();
     }
 
     // Opnieuw meten zodra het lettertype geladen is, bij een andere schermbreedte
@@ -1295,6 +1392,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (window.innerWidth !== gemetenBreedte) {
             gemetenBreedte = window.innerWidth;
             maakAlleKaartenEvenHoog();
+            // Andere breedte, dus ook andere kaartbreedte in de carrousel
+            if (carrouselActief()) {
+                tekenCarrousel();
+            }
         }
     });
     maakAlleKaartenEvenHoog();
@@ -1521,8 +1622,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // sluiten op kan landen: op desktop de juiste pagina, op mobiel de carrousel verschuiven
     function maakKaartZichtbaar(kaart) {
         if (mobieleWeergave.matches) {
-            projectLijst.scrollTo({ left: carrouselPositie(kaart), behavior: "instant" });
+            toonInCarrousel(kaart, false);
             kaart.scrollIntoView({ block: "nearest", inline: "nearest" });
+            projectLijst.scrollLeft = 0;
         } else {
             toonProjectpagina(Math.floor(projectKaarten.indexOf(kaart) / kaartenPerPagina) + 1);
         }
@@ -1683,15 +1785,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: true });
 
     // De hele kaart is klikbaar; de titelknop zorgt voor de toetsenbordbediening
-    // Een tik op een kopie in de carrousel: eerst onzichtbaar naar dezelfde echte kaart
-    // springen, zodat het venster, de pijltjes en de focus na het sluiten met die kaart werken
     projectLijst.addEventListener("click", function (event) {
         const kaart = event.target.closest("#project-list > *");
 
-        if (kaart && isKopie(kaart)) {
-            springNaarEchteKaarten(kaart);
-            openProjectModal(origineelVan(kaart));
-        } else if (kaart) {
+        if (kaart) {
             openProjectModal(kaart);
         }
     });
@@ -1723,7 +1820,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(
             "#about .about-card, #education .education-card, #cv .cv-card, " +
             "#skills .skills-card, #projects .section-head-row, " +
-            "#project-list > :not(.project-kopie), .footer-grid > :not(.footer-details)"
+            "#project-list > *, .footer-grid > :not(.footer-details)"
         ).forEach(function (element) {
             element.classList.add("scroll-reveal");
             scrollObserver.observe(element);
