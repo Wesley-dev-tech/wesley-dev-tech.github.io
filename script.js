@@ -866,7 +866,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             tags: ["JavaScript", "Node.js", "Express.js", "SQLite", "REST API", "Three.js"],
             demo: "https://p-doom.be/",
-            afbeelding: "images/p-doom.webp",
+            afbeelding: "images/p-doom-v2.webp",
             code: "https://github.com/Wesley-dev-tech/pdoom"
         },
         {
