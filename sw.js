@@ -2,7 +2,7 @@
 // ook opent zonder internet en bij een tweede bezoek meteen op het scherm staat.
 // Verhoog het versienummer bij elke wijziging aan deze lijst: oude caches worden dan opgeruimd.
 
-const VERSIE = "portfolio-v3";
+const VERSIE = "portfolio-v4";
 const SCHIL = VERSIE + "-schil";
 const LOPEND = VERSIE + "-lopend";
 
@@ -11,6 +11,7 @@ const SCHIL_BESTANDEN = [
     "/",
     "/index.html",
     "/style.css",
+    "/icons.css",
     "/script.js",
     "/cv-pdf.js",
     "/lang/nl.js",

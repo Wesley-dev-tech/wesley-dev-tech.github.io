@@ -52,7 +52,9 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 
-    <link rel="stylesheet" href="style.css?v=197">
+    <link rel="stylesheet" href="style.css?v=198">
+    <!-- Iconen van de interface (Material Symbols Rounded, vol) als maskers, in één eigen bestand -->
+    <link rel="stylesheet" href="icons.css?v=198">
     <link rel="icon" href="/favicon-v3-192x192.png" type="image/png" sizes="192x192">
     <link rel="icon" href="/favicon.ico?v=145" sizes="16x16 32x32 48x48">
     <link rel="icon" href="/favicon-v3-96x96.png" type="image/png" sizes="96x96">
@@ -67,15 +69,15 @@
 
     <!-- De teksten per taal, en daarna script.js. Allebei in de head, zodat het thema en de taal al
          staan voor de pagina getekend wordt. De rest van script.js wacht zelf tot de HTML geladen is. -->
-    <script src="lang/en.js?v=197"></script>
-    <script src="lang/nl.js?v=197"></script>
-    <script src="script.js?v=197"></script>
+    <script src="lang/en.js?v=198"></script>
+    <script src="lang/nl.js?v=198"></script>
+    <script src="script.js?v=198"></script>
 
     <!-- jsPDF en mijn eigen script dat er de cv-pdf mee tekent; defer laadt ze zonder de pagina op te houden -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
         integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"
         defer></script>
-    <script src="cv-pdf.js?v=197" defer></script>
+    <script src="cv-pdf.js?v=198" defer></script>
 </head>
 
 <body>
@@ -93,37 +95,37 @@
             <ul class="nav-links d-xl-flex" id="nav-links">
                 <li>
                     <a href="#home">
-                        <i class="fa-solid fa-house" aria-hidden="true"></i> Home
+                        <i class="ms" data-icon="home" aria-hidden="true"></i> Home
                     </a>
                 </li>
                 <li>
                     <a href="#about">
-                        <i class="fa-solid fa-user" aria-hidden="true"></i> <span data-i18n="nav.about">About Me</span>
+                        <i class="ms" data-icon="person" aria-hidden="true"></i> <span data-i18n="nav.about">About Me</span>
                     </a>
                 </li>
                 <li>
                     <a href="#education">
-                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-i18n="nav.education">Education</span>
+                        <i class="ms" data-icon="school" aria-hidden="true"></i> <span data-i18n="nav.education">Education</span>
                     </a>
                 </li>
                 <li>
                     <a href="#cv">
-                        <i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span data-i18n="nav.cv">Resume</span>
+                        <i class="ms" data-icon="description" aria-hidden="true"></i> <span data-i18n="nav.cv">Resume</span>
                     </a>
                 </li>
                 <li>
                     <a href="#skills">
-                        <i class="fa-solid fa-code" aria-hidden="true"></i> <span data-i18n="nav.skills">Tech Stack</span>
+                        <i class="ms" data-icon="code" aria-hidden="true"></i> <span data-i18n="nav.skills">Tech Stack</span>
                     </a>
                 </li>
                 <li>
                     <a href="#projects">
-                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i> <span data-i18n="nav.projects">Projects</span>
+                        <i class="ms" data-icon="folder_open" aria-hidden="true"></i> <span data-i18n="nav.projects">Projects</span>
                     </a>
                 </li>
                 <li>
                     <a href="#contact">
-                        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact
+                        <i class="ms" data-icon="mail" aria-hidden="true"></i> Contact
                     </a>
                 </li>
             </ul>
@@ -145,13 +147,13 @@
                 <button type="button" class="theme-toggle" role="switch" aria-checked="false"
                     aria-label="Light theme" data-i18n-aria-label="thema.label" aria-keyshortcuts="t">
                     <span class="theme-toggle-thumb" aria-hidden="true"></span>
-                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
-                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="ms" data-icon="dark_mode" aria-hidden="true"></i>
+                    <i class="ms" data-icon="light_mode" aria-hidden="true"></i>
                 </button>
 
                 <button type="button" class="icon-button menu-button" aria-label="Open menu" aria-controls="nav-links"
                     aria-expanded="false">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    <i class="ms" data-icon="menu" aria-hidden="true"></i>
                 </button>
             </div>
         </nav>
@@ -187,12 +189,12 @@
 
                     <div class="hero-actions d-flex flex-wrap gap-3">
                         <a class="btn" href="#projects">
-                            <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                            <i class="ms" data-icon="folder_open" aria-hidden="true"></i>
                             <span data-i18n="hero.projecten">View my projects</span>
                         </a>
 
                         <a class="btn btn-secondary" href="#contact">
-                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <i class="ms" data-icon="mail" aria-hidden="true"></i>
                             <span data-i18n="hero.contact">Get in touch</span>
                         </a>
                     </div>
@@ -256,7 +258,7 @@
             <div class="container section-grid">
                 <div class="section-head">
                     <span class="section-index" aria-hidden="true">01</span>
-                    <h2 class="section-title"><i class="fa-solid fa-user section-title-icon" aria-hidden="true"></i><span data-i18n="about.titel">About Me</span></h2>
+                    <h2 class="section-title"><i class="ms section-title-icon" data-icon="person" aria-hidden="true"></i><span data-i18n="about.titel">About Me</span></h2>
                 </div>
 
                 <!-- Zelfde kaart als bij Mijn opleiding -->
@@ -266,7 +268,7 @@
                         <div class="article-text">
                             <div class="card-header">
                                 <div class="card-icon">
-                                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                                    <i class="ms" data-icon="swap_horiz" aria-hidden="true"></i>
                                 </div>
 
                                 <div>
@@ -294,7 +296,7 @@
                             <button type="button" class="read-more-toggle" aria-expanded="false"
                                 aria-controls="about-more">
                                 <span>Read more</span>
-                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                                <i class="ms" data-icon="keyboard_arrow_down" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
@@ -307,7 +309,7 @@
             <div class="container section-grid">
                 <div class="section-head">
                     <span class="section-index" aria-hidden="true">02</span>
-                    <h2 class="section-title"><i class="fa-solid fa-graduation-cap section-title-icon" aria-hidden="true"></i><span data-i18n="education.titel">My Education</span></h2>
+                    <h2 class="section-title"><i class="ms section-title-icon" data-icon="school" aria-hidden="true"></i><span data-i18n="education.titel">My Education</span></h2>
                 </div>
 
                 <article class="education-card section-body">
@@ -315,7 +317,7 @@
                         <div class="article-text">
                             <div class="card-header">
                                 <div class="card-icon">
-                                    <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+                                    <i class="ms" data-icon="computer" aria-hidden="true"></i>
                                 </div>
 
                                 <div>
@@ -346,7 +348,7 @@
                             <button type="button" class="read-more-toggle" aria-expanded="false"
                                 aria-controls="education-more">
                                 <span>Read more</span>
-                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                                <i class="ms" data-icon="keyboard_arrow_down" aria-hidden="true"></i>
                             </button>
                         </div>
 
@@ -361,7 +363,7 @@
             <div class="container section-grid">
                 <div class="section-head">
                     <span class="section-index" aria-hidden="true">03</span>
-                    <h2 class="section-title"><i class="fa-solid fa-file-lines section-title-icon" aria-hidden="true"></i><span data-i18n="cv.titel">My Resume</span></h2>
+                    <h2 class="section-title"><i class="ms section-title-icon" data-icon="description" aria-hidden="true"></i><span data-i18n="cv.titel">My Resume</span></h2>
                 </div>
 
                 <!-- Alleen op papier en in de pdf (zie @media print in style.css): monogram, naam en
@@ -375,16 +377,16 @@
                     </div>
 
                     <ul class="cv-print-contact">
-                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i> +32 (0)472 25 42 48</li>
-                        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> wesleybogaerts@hotmail.com</li>
-                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="algemeen.locatie">Balen, Belgium</span></li>
+                        <li><i class="ms" data-icon="call" aria-hidden="true"></i> +32 (0)472 25 42 48</li>
+                        <li><i class="ms" data-icon="mail" aria-hidden="true"></i> wesleybogaerts@hotmail.com</li>
+                        <li><i class="ms" data-icon="location_on" aria-hidden="true"></i> <span data-i18n="algemeen.locatie">Balen, Belgium</span></li>
                     </ul>
                 </div>
 
                 <article class="cv-card section-body">
                     <div class="card-header">
                         <div class="card-icon">
-                            <i class="fa-solid fa-route" aria-hidden="true"></i>
+                            <i class="ms" data-icon="route" aria-hidden="true"></i>
                         </div>
 
                         <div>
@@ -403,7 +405,7 @@
                             <div class="cv-columns">
                                 <section class="cv-panel" aria-labelledby="cv-work-title">
                                     <h4 class="cv-panel-title" id="cv-work-title">
-                                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                                        <i class="ms" data-icon="work" aria-hidden="true"></i>
                                         <span data-i18n="cv.werk">Work experience</span>
                                     </h4>
 
@@ -486,7 +488,7 @@
                                 <div class="cv-side">
                                     <section class="cv-panel" aria-labelledby="cv-education-title">
                                         <h4 class="cv-panel-title" id="cv-education-title">
-                                            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="school" aria-hidden="true"></i>
                                             <span data-i18n="cv.opleidingen">Education</span>
                                         </h4>
 
@@ -532,7 +534,7 @@
 
                                     <section class="cv-panel" aria-labelledby="cv-profile-title">
                                         <h4 class="cv-panel-title" id="cv-profile-title">
-                                            <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="badge" aria-hidden="true"></i>
                                             <span data-i18n="cv.profiel">Profile</span>
                                         </h4>
 
@@ -766,11 +768,11 @@
                     <div class="cv-actions">
                         <button type="button" class="read-more-toggle" aria-expanded="false" aria-controls="cv-more">
                             <span>Read more</span>
-                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                            <i class="ms" data-icon="keyboard_arrow_down" aria-hidden="true"></i>
                         </button>
 
                         <button type="button" class="cv-pdf">
-                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                            <i class="ms" data-icon="download" aria-hidden="true"></i>
                             <span data-i18n="cv.pdf">Download as PDF</span>
                         </button>
                     </div>
@@ -783,13 +785,13 @@
             <div class="container section-grid">
                 <div class="section-head">
                     <span class="section-index" aria-hidden="true">04</span>
-                    <h2 class="section-title"><i class="fa-solid fa-code section-title-icon" aria-hidden="true"></i><span data-i18n="skills.titel">My Tech Stack</span></h2>
+                    <h2 class="section-title"><i class="ms section-title-icon" data-icon="code" aria-hidden="true"></i><span data-i18n="skills.titel">My Tech Stack</span></h2>
                 </div>
 
                 <article class="skills-card section-body">
                     <div class="card-header">
                         <div class="card-icon">
-                            <i class="fa-solid fa-toolbox" aria-hidden="true"></i>
+                            <i class="ms" data-icon="home_repair_service" aria-hidden="true"></i>
                         </div>
 
                         <div>
@@ -809,7 +811,7 @@
                             <div class="skills-columns">
                                 <section class="skill-group cv-panel" aria-labelledby="skills-frontend">
                                     <h4 class="cv-panel-title" id="skills-frontend">
-                                        <i class="fa-solid fa-display" aria-hidden="true"></i>
+                                        <i class="ms" data-icon="desktop_windows" aria-hidden="true"></i>
                                         <span>Frontend</span>
                                     </h4>
                                     <ul class="skill-icons">
@@ -873,7 +875,7 @@
 
                                 <section class="skill-group cv-panel" aria-labelledby="skills-backend">
                                     <h4 class="cv-panel-title" id="skills-backend">
-                                        <i class="fa-solid fa-server" aria-hidden="true"></i>
+                                        <i class="ms" data-icon="dns" aria-hidden="true"></i>
                                         <span>Backend</span>
                                     </h4>
                                     <ul class="skill-icons">
@@ -927,7 +929,7 @@
 
                                 <section class="skill-group cv-panel" aria-labelledby="skills-tools">
                                     <h4 class="cv-panel-title" id="skills-tools">
-                                        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                                        <i class="ms" data-icon="build" aria-hidden="true"></i>
                                         <span>Tools &amp; Development</span>
                                     </h4>
                                     <ul class="skill-icons">
@@ -1009,24 +1011,24 @@
 
                                 <section class="skill-group cv-panel" aria-labelledby="skills-concepts">
                                     <h4 class="cv-panel-title" id="skills-concepts">
-                                        <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                                        <i class="ms" data-icon="lightbulb" aria-hidden="true"></i>
                                         <span data-i18n="skills.concepten">Concepts &amp; Methodologies</span>
                                     </h4>
                                     <ul class="skill-concepts">
                                         <li>
-                                            <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="checklist" aria-hidden="true"></i>
                                             <p data-i18n="skills.monday"><strong>Monday</strong> - where I plan my tasks, follow up how far a project has come and coordinate the work when we build as a team. Fewer sticky notes, more overview.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="groups" aria-hidden="true"></i>
                                             <p data-i18n="skills.scrum"><strong>Scrum</strong> - in class we work in sprints: we estimate with planning poker, track tasks on a Kanban board in Trello and look back after every sprint. Spoiler: the estimate is always a little optimistic.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-plug" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="power" aria-hidden="true"></i>
                                             <p data-i18n="skills.rest"><strong>REST API</strong> - with JavaScript I fetch data through HTTP requests and show the response on my page. 200 OK is my favourite number.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="widgets" aria-hidden="true"></i>
                                             <p data-i18n="skills.mcp"><strong>MCP</strong> - I use it to connect AI assistants to my own tools, such as GitHub and Google Drive, so they can work directly with my files and data. Like handing my assistant a key, but only to the right rooms.</p>
                                         </li>
                                     </ul>
@@ -1034,48 +1036,48 @@
 
                                 <section class="skill-group cv-panel" aria-labelledby="skills-soft">
                                     <h4 class="cv-panel-title" id="skills-soft">
-                                        <i class="fa-solid fa-handshake-angle" aria-hidden="true"></i>
+                                        <i class="ms" data-icon="handshake" aria-hidden="true"></i>
                                         <span data-i18n="skills.soft">Soft skills</span>
                                     </h4>
                                     <ul class="skill-concepts">
                                         <li>
-                                            <i class="fa-solid fa-people-arrows" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="group" aria-hidden="true"></i>
                                             <p data-i18n="skills.samenwerken"><strong>Teamwork</strong> - I am not the loudest in a group project and I do not need to lead it, but my part is ready on time and I pick up whatever is left lying around. Following someone else's plan suits me fine, as long as we know who does what.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="forum" aria-hidden="true"></i>
                                             <p data-i18n="skills.communicatie"><strong>Explaining in plain language</strong> - years behind a bookkeeping desk taught me that nobody wants to hear about debit and credit. Same with code: I say what it does, not which pattern it uses.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="search" aria-hidden="true"></i>
                                             <p data-i18n="skills.nauwkeurig"><strong>Eye for detail</strong> - from accountancy I kept the habit of noticing the one number that doesn't add up. Turns out a missing semicolon stands out just as much.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="menu_book" aria-hidden="true"></i>
                                             <p data-i18n="skills.leergierig"><strong>Eager to learn</strong> - I switched careers on purpose, so most evenings something new gets tried out. Half of my projects started as "how would that actually work?".</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-bug-slash" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="bug_report" aria-hidden="true"></i>
                                             <p data-i18n="skills.doorzetten"><strong>Persistence</strong> - the Full Stack Developer course is tough, but giving up is not in my vocabulary. A bug does not get to win either: I keep cutting the problem in half until what is left is small enough to fix.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="how_to_reg" aria-hidden="true"></i>
                                             <p data-i18n="skills.gebruiker"><strong>Keeping the user in mind</strong> - I build for real people, so I ask what they need before I start guessing. A screen that makes sense beats a clever solution nobody asked for.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="manage_accounts" aria-hidden="true"></i>
                                             <p data-i18n="skills.zelfstandig"><strong>Working on my own</strong> - my own projects get finished without anyone pushing me. I first dig into where it goes wrong myself, so whoever I do ask gets my question and everything I already tried.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="assignment_turned_in" aria-hidden="true"></i>
                                             <p data-i18n="skills.feedback"><strong>Asking for feedback and using it</strong> - I show my work to my teacher and to the people who actually use it, and then I act on what comes back. Defending my choices can wait; getting better is more fun.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="speed" aria-hidden="true"></i>
                                             <p data-i18n="skills.stress"><strong>Calm under pressure</strong> - exams, deadlines and a bug that only shows up at eleven at night: none of it makes me louder. Staying calm fixes things faster than panicking.</p>
                                         </li>
                                         <li>
-                                            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                                            <i class="ms" data-icon="event_available" aria-hidden="true"></i>
                                             <p data-i18n="skills.plannen"><strong>Planning</strong> - course, deadlines and my own projects all run side by side, so I plan in small steps and deliver on time. My agenda is tidier than my browser tabs.</p>
                                         </li>
                                     </ul>
@@ -1086,7 +1088,7 @@
 
                     <button type="button" class="read-more-toggle" aria-expanded="false" aria-controls="skills-more">
                         <span>Read more</span>
-                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        <i class="ms" data-icon="keyboard_arrow_down" aria-hidden="true"></i>
                     </button>
                 </article>
             </div>
@@ -1098,7 +1100,7 @@
                 <div class="section-head-row">
                     <div class="section-head">
                         <span class="section-index" aria-hidden="true">05</span>
-                        <h2 class="section-title"><i class="fa-solid fa-folder-open section-title-icon" aria-hidden="true"></i><span data-i18n="projects.titel">My Projects</span></h2>
+                        <h2 class="section-title"><i class="ms section-title-icon" data-icon="folder_open" aria-hidden="true"></i><span data-i18n="projects.titel">My Projects</span></h2>
                     </div>
 
                     <div class="project-control">
@@ -1126,7 +1128,7 @@
                         <!-- Teaser: de volledige uitleg en de links staan in het detailvenster -->
                         <article class="project-card w-100 d-flex flex-column align-items-center">
                             <div class="project-icon">
-                                <i class="fa-solid" aria-hidden="true"></i>
+                                <i class="ms" aria-hidden="true"></i>
                             </div>
 
                             <!-- Knop in de titel, zodat de details ook met het toetsenbord opengaan -->
@@ -1139,7 +1141,7 @@
 
                                 <span class="project-cta" aria-hidden="true">
                                     <span data-i18n="projects.details">View details</span>
-                                    <i class="fa-solid fa-arrow-right"></i>
+                                    <i class="ms" data-icon="arrow_forward"></i>
                                 </span>
                             </div>
                         </article>
@@ -1149,7 +1151,7 @@
                 <nav id="project-pagination" class="project-pagination pager" aria-label="Project pagination" data-i18n-aria-label="projects.paginering" hidden>
                     <button id="project-prev" class="btn btn-secondary" type="button" aria-label="Previous project page"
                         data-i18n-aria-label="projects.vorigeLabel">
-                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                        <i class="ms" data-icon="chevron_left" aria-hidden="true"></i>
                         <span data-i18n="projects.vorige">Previous</span>
                     </button>
                     <!-- Paginanummers; script.js maakt een knop per pagina -->
@@ -1157,7 +1159,7 @@
                     <button id="project-next" class="btn btn-secondary" type="button"
                         aria-label="Next project page" data-i18n-aria-label="projects.volgendeLabel">
                         <span data-i18n="projects.volgende">Next</span>
-                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        <i class="ms" data-icon="chevron_right" aria-hidden="true"></i>
                     </button>
                 </nav>
             </div>
@@ -1169,12 +1171,12 @@
         <div class="dialog-content">
             <button type="button" class="dialog-close" aria-label="Close" title="Close"
                 data-i18n-aria-label="modal.sluiten" data-i18n-title="modal.sluiten">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                <i class="ms" data-icon="close" aria-hidden="true"></i>
             </button>
 
             <!-- Zelfde opbouw als de projectkaart: icoon en titel bovenaan, alles gecentreerd -->
             <div class="project-icon">
-                <i class="fa-solid" aria-hidden="true"></i>
+                <i class="ms" aria-hidden="true"></i>
             </div>
 
             <!-- Titel tussen twee pijltjes naar het vorige en volgende project, in de volgorde van de
@@ -1182,14 +1184,14 @@
             <div class="project-modal-head">
                 <button type="button" class="project-modal-nav project-modal-prev" aria-label="Previous project"
                     title="Previous project" data-i18n-aria-label="modal.vorige" data-i18n-title="modal.vorige">
-                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    <i class="ms" data-icon="chevron_left" aria-hidden="true"></i>
                 </button>
 
                 <h2 id="project-modal-title" aria-live="polite"></h2>
 
                 <button type="button" class="project-modal-nav project-modal-next" aria-label="Next project"
                     title="Next project" data-i18n-aria-label="modal.volgende" data-i18n-title="modal.volgende">
-                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    <i class="ms" data-icon="chevron_right" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -1230,7 +1232,7 @@
         <div class="dialog-content">
             <button type="button" class="dialog-close" aria-label="Close" title="Close"
                 data-i18n-aria-label="modal.sluiten" data-i18n-title="modal.sluiten">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                <i class="ms" data-icon="close" aria-hidden="true"></i>
             </button>
 
             <h2 id="privacy-title" data-i18n="privacy.titel">Privacy policy</h2>
@@ -1291,7 +1293,7 @@
                 </li>
                 <li>
                     <span data-i18n="privacy.cdnjs"><strong>cdnjs (Cloudflare)</strong> provides the Font Awesome
-                    icons and the jsPDF library for the CV PDF</span>
+                    brand logos and the jsPDF library for the CV PDF</span>
                     (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank"
                         rel="noopener noreferrer" data-i18n="privacy.beleid">privacy policy</a>).
                 </li>
@@ -1333,7 +1335,7 @@
                 <div>
                     <div class="section-head">
                         <span class="section-index" aria-hidden="true">06</span>
-                        <h2 class="section-title"><i class="fa-solid fa-envelope section-title-icon" aria-hidden="true"></i><span data-i18n="contact.titel">Get in Touch</span></h2>
+                        <h2 class="section-title"><i class="ms section-title-icon" data-icon="mail" aria-hidden="true"></i><span data-i18n="contact.titel">Get in Touch</span></h2>
                     </div>
 
                     <p class="footer-intro" data-i18n="contact.intro">A question about a project, an idea for a website or curious about my code on GitHub? Send me a message or give me a call. I'd love to hear from you, and I promise my inbox has fewer bugs than my first projects.</p>
@@ -1399,7 +1401,7 @@
                         </div>
 
                         <button type="submit" class="btn footer-cta">
-                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            <i class="ms" data-icon="send" aria-hidden="true"></i>
                             <span>Send message</span>
                         </button>
 
@@ -1421,7 +1423,7 @@
 
                     <address class="contact-details">
                         <a href="tel:+32472254248">
-                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <i class="ms" data-icon="call" aria-hidden="true"></i>
                             <span>+32 (0)472 25 42 48</span>
                         </a>
                     </address>
@@ -1489,7 +1491,7 @@
             </a>
             <button class="pdoom-pil-sluit" type="button" aria-label="Close" title="Close"
                 data-i18n-aria-label="pdoom.sluit" data-i18n-title="pdoom.sluit">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                <i class="ms" data-icon="close" aria-hidden="true"></i>
             </button>
         </div>
         <a class="pdoom-pil-project" href="https://www.linkedin.com/feed/update/urn:li:activity:7539588641413783552/"
@@ -1499,7 +1501,7 @@
 
     <button id="back-to-top" class="btn back-to-top" type="button" aria-label="Back to top"
         title="Back to top" data-i18n-aria-label="footer.naarBoven" data-i18n-title="footer.naarBoven" hidden>
-        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        <i class="ms" data-icon="arrow_upward" aria-hidden="true"></i>
     </button>
 </body>
 

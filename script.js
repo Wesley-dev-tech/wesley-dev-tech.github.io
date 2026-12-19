@@ -244,10 +244,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Menu openen of sluiten en de knop mee laten veranderen
     function zetMenu(open) {
+        // Bij het openen ligt het glazen vlak op de actieve link (verderop: vegen door het menu)
+        if (open) {
+            werkMenuGlasBij();
+        }
+
         navigatie.classList.toggle("menu-is-open", open);
         menuKnop.setAttribute("aria-expanded", open);
         menuKnop.setAttribute("aria-label", open ? t("menu.sluit") : t("menu.open"));
-        menuIcoon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        menuIcoon.dataset.icon = open ? "close" : "menu";
     }
 
     menuKnop.addEventListener("click", function () {
@@ -322,6 +327,202 @@ document.addEventListener("DOMContentLoaded", function () {
     bijTaalwissel.push(function () {
         zetThema(document.documentElement.dataset.theme);
     });
+
+    // Vegen met je vinger door het menu: het glas volgt je vinger.
+    // Het glazen vlak van de actieve link glijdt mee onder je vinger en waar je loslaat, ga je
+    // naartoe. Leg je je vinger op de menuknop, dan gaat het menu al open en schuif je in één
+    // beweging door naar een link. De rest van de header (logo, taal, thema) werkt met een
+    // gewone tik. Alles rekent met de plaats van je vinger zelf (touchstart, touchmove,
+    // touchend); met een muis of toetsenbord werkt alles zoals altijd.
+    const menuLijst = document.querySelector("#nav-links");
+    const VEEG_DREMPEL = 6;         // zoveel px bewegen voor het een veeg is en geen tik
+    const VEEG_NAAST_MENU = 24;     // zo ver naast het menu telt je vinger nog mee
+
+    // Het glazen vlak in het menu. Het is een <li> zonder inhoud; style.css toont het alleen
+    // in het uitklapmenu op gsm en tablet.
+    const menuGlas = document.createElement("li");
+    menuGlas.className = "nav-indicator";
+    menuGlas.setAttribute("aria-hidden", "true");
+    menuGlas.setAttribute("role", "presentation");
+    menuLijst.appendChild(menuGlas);
+    menuLijst.classList.add("heeft-indicator");
+
+    let veeg = null;                // de lopende aanraking
+
+    function menuIsOpen() {
+        return navigatie.classList.contains("menu-is-open");
+    }
+
+    function actieveMenulink() {
+        return menuLijst.querySelector("a[aria-current]") || menuLinks[0];
+    }
+
+    // Bovenkant van een link binnen de lijst
+    function linkBoven(link) {
+        return link.offsetParent === menuLijst ? link.offsetTop : link.parentElement.offsetTop + link.offsetTop;
+    }
+
+    function zetMenuGlas(boven, hoogte) {
+        menuGlas.style.height = hoogte + "px";
+        menuGlas.style.setProperty("--y", boven + "px");
+    }
+
+    // Het glas in rust: op de actieve link
+    function legMenuGlasOp(link) {
+        zetMenuGlas(linkBoven(link), link.offsetHeight);
+    }
+
+    // Niets gekozen: het glas gaat terug naar de actieve link
+    function laatMenuGlasLos() {
+        veeg.link = null;
+        menuGlas.classList.remove("is-vegend");
+        legMenuGlasOp(actieveMenulink());
+    }
+
+    // Het glas volgt je vinger van boven naar beneden, tussen de eerste en de laatste link;
+    // de link waar het midden van het glas op ligt, is gekozen
+    function volgVinger(x, y) {
+        const kader = menuLijst.getBoundingClientRect();
+
+        // Vinger nog in de header, of naast het menu
+        if (!menuIsOpen() || y < kader.top - 4
+            || x < kader.left - VEEG_NAAST_MENU || x > kader.right + VEEG_NAAST_MENU) {
+            laatMenuGlasLos();
+            return;
+        }
+
+        const eerste = menuLinks[0];
+        const laatste = menuLinks[menuLinks.length - 1];
+        const hoogte = eerste.offsetHeight;
+        const vinger = y - kader.top - menuLijst.clientTop + menuLijst.scrollTop;
+        const boven = Math.min(Math.max(vinger - hoogte / 2, linkBoven(eerste)), linkBoven(laatste));
+        const midden = boven + hoogte / 2;
+        let dichtste = eerste;
+
+        menuLinks.forEach(function (link) {
+            if (Math.abs(linkBoven(link) + link.offsetHeight / 2 - midden)
+                < Math.abs(linkBoven(dichtste) + dichtste.offsetHeight / 2 - midden)) {
+                dichtste = link;
+            }
+        });
+
+        veeg.link = dichtste;
+        // Tijdens het vegen volgt het glas je vinger zonder vertraging (style.css)
+        menuGlas.classList.toggle("is-vegend", veeg.bewogen);
+        zetMenuGlas(boven, hoogte);
+    }
+
+    function stopVeeg() {
+        menuGlas.classList.remove("is-vegend");
+        veeg = null;
+    }
+
+    function opMenuknop(x, y) {
+        const r = menuKnop.getBoundingClientRect();
+
+        return x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6;
+    }
+
+    navigatie.addEventListener("touchstart", function (event) {
+        if (event.touches.length !== 1) {
+            stopVeeg();
+            legMenuGlasOp(actieveMenulink());
+            return;
+        }
+
+        const vinger = event.touches[0];
+        const opKnop = menuKnop.contains(event.target);
+        const inMenu = menuIsOpen() && menuLijst.contains(event.target);
+
+        // Alleen de menuknop en het menu zelf; de rest van de header krijgt een gewone tik
+        if (!opKnop && !inMenu) {
+            return;
+        }
+
+        // Past het menu niet op het scherm (liggende gsm), dan scrol je er gewoon door
+        if (inMenu && menuLijst.scrollHeight > menuLijst.clientHeight + 1) {
+            return;
+        }
+
+        veeg = { x: vinger.clientX, y: vinger.clientY, bewogen: false, menuGeopend: false, link: null };
+
+        // Menuknop: het menu meteen openen, zodat je vinger erin kan doorschuiven
+        if (opKnop && !menuIsOpen()) {
+            zetMenu(true);
+            veeg.menuGeopend = true;
+        }
+
+        volgVinger(vinger.clientX, vinger.clientY);
+    }, { passive: true });
+
+    // Niet passief: preventDefault houdt de pagina stil terwijl je vinger door het menu schuift
+    navigatie.addEventListener("touchmove", function (event) {
+        if (!veeg) {
+            return;
+        }
+
+        const vinger = event.touches[0];
+
+        event.preventDefault();
+
+        if (!veeg.bewogen && Math.hypot(vinger.clientX - veeg.x, vinger.clientY - veeg.y) > VEEG_DREMPEL) {
+            veeg.bewogen = true;
+        }
+
+        if (veeg.bewogen) {
+            volgVinger(vinger.clientX, vinger.clientY);
+        }
+    }, { passive: false });
+
+    navigatie.addEventListener("touchend", function (event) {
+        if (!veeg) {
+            return;
+        }
+
+        const link = veeg.link;
+        const vinger = event.changedTouches[0];
+
+        // Een gewone tik handelt de browser zelf af. Na een veeg of na het openen van het menu
+        // kiezen we zelf; preventDefault houdt dan de klik tegen die de browser nog zou sturen.
+        if (veeg.bewogen || veeg.menuGeopend) {
+            event.preventDefault();
+
+            if (link) {
+                legMenuGlasOp(link);
+                link.click();
+            } else if (!veeg.menuGeopend && opMenuknop(vinger.clientX, vinger.clientY)) {
+                // Vinger wat verschoven op de menuknop zelf: dat blijft een tik op de knop
+                zetMenu(!menuIsOpen());
+            }
+        } else if (link) {
+            legMenuGlasOp(link);
+        }
+
+        stopVeeg();
+    }, { passive: false });
+
+    navigatie.addEventListener("touchcancel", function () {
+        stopVeeg();
+        legMenuGlasOp(actieveMenulink());
+    });
+
+    // In rust ligt het glas op de actieve link: bij het openen van het menu, als de actieve
+    // sectie verandert terwijl het menu open is, en als het scherm van maat verandert
+    function werkMenuGlasBij() {
+        if (!veeg) {
+            legMenuGlasOp(actieveMenulink());
+        }
+    }
+
+    new MutationObserver(function () {
+        if (menuIsOpen()) {
+            werkMenuGlasBij();
+        }
+    }).observe(menuLijst, { attributes: true, attributeFilter: ["aria-current"], subtree: true });
+
+    menuKnop.addEventListener("click", werkMenuGlasBij);
+    window.addEventListener("resize", werkMenuGlasBij);
+    werkMenuGlasBij();
 
     // Taalkeuze in de header. aria-pressed toont de actieve taal ook aan schermlezers;
     // style.css maakt die vet en onderstreept, dus niet alleen met kleur.
@@ -464,7 +665,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Teksten in twee talen schrijf je als { en: "...", nl: "..." }, ook een screenshot per taal
     // (afbeelding en afbeeldingLicht); een naam die in beide
     // talen gelijk is (zoals "Polestar 6"), mag gewoon tekst blijven.
-    // icoon: een icoon van Font Awesome (fa-...) of een eigen icoon uit style.css (icon-..., zoals
+    // icoon: de naam van een Material Symbol (bv. directions_car) of een eigen icoon uit style.css (icon-..., zoals
     // icon-jiri, icon-bloei, icon-p-doom en icon-accessdesk: het logo van de app, in het koper van het icoonvak).
     const projecten = [
         {
@@ -474,7 +675,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "A fictional pre-order for a roadster convertible with a drone. You can't buy it, but you can dream.",
                 nl: "Een fictieve preorder voor een roadster cabrio met drone. Kopen kan niet, dromen wel."
             },
-            icoon: "fa-car-side",
+            icoon: "directions_car",
             beschrijving: {
                 en: "A fictional pre-order page for the Polestar 6, and my very first course project. "
                     + "This is where Flexbox and I got to know each other. A mobile version? "
@@ -495,7 +696,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "A fictional Halloween walk on 31 October. Pick your time slot and don't forget your costume.",
                 nl: "Een fictieve Halloweentocht op 31 oktober. Kies je tijdslot en vergeet je kostuum niet."
             },
-            icoon: "fa-ghost",
+            icoon: "skull",
             beschrijving: {
                 en: "A sign-up page for a fictional Halloween walk, with time slots until midnight. "
                     + "The Creepster typeface brings the chills. Bootstrap Grid keeps the ghosts in "
@@ -516,7 +717,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "A fictional crossword you'll never get stuck on. That's because you can't fill it in.",
                 nl: "Een fictief kruiswoordraadsel waarop je nooit vastloopt. Invullen kan namelijk niet."
             },
-            icoon: "fa-table-cells",
+            icoon: "grid_on",
             beschrijving: {
                 en: "A fictional crossword of 15 rows, in which every square is a Bootstrap Grid column. "
                     + "It looks like a puzzle but works like a screenshot. Read-only, so to speak.",
@@ -536,7 +737,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "A fictional product card for the AirPods Pro 3. So honest it even lists the downsides.",
                 nl: "Een fictieve productkaart voor AirPods Pro 3. Zo eerlijk dat ze zelfs de nadelen opsomt."
             },
-            icoon: "fa-headphones",
+            icoon: "headphones",
             beschrijving: {
                 en: "A fictional product card for the AirPods Pro 3, honest right down to the downsides. "
                     + "The Buy now button has no event listener, so your wallet is safe. The styling is "
@@ -557,7 +758,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "A fictional browser with a cursor that has a mind of its own. And not a single line of JavaScript.",
                 nl: "Een fictieve browser met een cursor die zijn eigen gang gaat. En dat zonder één regel JavaScript."
             },
-            icoon: "fa-window-maximize",
+            icoon: "web_asset",
             beschrijving: {
                 en: "A fictional browser window with a cursor that floats around and a page that "
                     + "scrolls by itself. Zero lines of JavaScript, just HTML and CSS doing their best. "
@@ -584,7 +785,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 nl: "Het enige project hier dat niet fictief is, want je zit er middenin. Klik op Bekijk "
                     + "details en kijk achter de schermen."
             },
-            icoon: "fa-laptop-code",
+            icoon: "computer",
             beschrijving: {
                 en: "No fiction this time: this is my own portfolio, built with HTML, CSS, Bootstrap and "
                     + "JavaScript, in English and Dutch. You're right in the middle of it, so this window "
@@ -605,7 +806,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "A fictional tiling company. Your quote rolls out as a PDF, but no tiler will ever ring your doorbell.",
                 nl: "Een fictief tegelbedrijf. Je offerte rolt er als PDF uit, alleen belt er nooit een tegelzetter aan."
             },
-            icoon: "fa-calculator",
+            icoon: "calculate",
             beschrijving: {
                 en: "A calculator for Vloermeesters, a fictional tiling company. Enter the dimensions of "
                     + "your room, choose a tile and a grout, and the estimated price rolls out as a PDF "
@@ -626,7 +827,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "A fictional spooky night at Kasteel Ravenhoek, and my exam. The ghosts went easy on me: 96 out of 100.",
                 nl: "Een fictieve griezelnacht in Kasteel Ravenhoek, en mijn examen. De spoken waren mild: 96 op 100."
             },
-            icoon: "fa-graduation-cap",
+            icoon: "school",
             beschrijving: {
                 en: "My exam for the Fundamentals & tooling module: a fictional Griezelnacht (spooky night) "
                     + "at Kasteel Ravenhoek, built from a design with Bootstrap, Flexbox, CSS variables and "
@@ -660,7 +861,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "Three.js? Around here it's called Tree.js. A whole Christmas village in your browser, without a single 3D model.",
                 nl: "Three.js? Hier heet het Tree.js. Een heel kerstdorp in je browser, zonder één 3D-model."
             },
-            icoon: "fa-sleigh",
+            icoon: "park",
             beschrijving: {
                 en: "What started as 'just a pole at 90° N' got slightly out of hand. The North Pole on "
                     + "Christmas Eve, built entirely in Three.js without a single 3D model or image: "
@@ -740,7 +941,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "Angular? Only one angle matters here: the one from your couch. A compass that finds your next film as you type.",
                 nl: "Angular? Hier telt maar één hoek: die van je zetel. Een kompas dat je volgende film vindt terwijl je typt."
             },
-            icoon: "fa-compass",
+            icoon: "explore",
             beschrijving: {
                 en: "Choosing what to watch tonight often takes longer than the film itself. Filmkompas "
                     + "(Dutch for film compass) shortens that: type a title and the results appear while "
@@ -938,13 +1139,24 @@ document.addEventListener("DOMContentLoaded", function () {
         kaart.querySelector("p").textContent = inTaal(project.teaser);
     }
 
+    // Projecticoon: een eigen logo (icon-..., een masker uit style.css) of een Material Symbol
+    function zetProjecticoon(icoon, naam) {
+        if (naam.startsWith("icon-")) {
+            icoon.className = naam;
+            delete icoon.dataset.icon;
+        } else {
+            icoon.className = "ms";
+            icoon.dataset.icon = naam;
+        }
+    }
+
     // Een kopie van het sjabloon invullen met de teaser van één project
     function maakProjectkaart(project, index) {
         const kaart = projectSjabloon.content.firstElementChild.cloneNode(true);
 
         // Hoe hoger het nummer, hoe nieuwer het project
         kaart.dataset.order = index;
-        kaart.querySelector(".project-icon i").classList.add(project.icoon);
+        zetProjecticoon(kaart.querySelector(".project-icon i"), project.icoon);
         vulProjectteksten(kaart);
         vulTags(kaart, project);
 
@@ -1513,7 +1725,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const project = projecten[Number(kaart.dataset.order)];
         huidigeProjectkaart = kaart;
 
-        projectModal.querySelector(".project-icon i").className = "fa-solid " + project.icoon;
+        zetProjecticoon(projectModal.querySelector(".project-icon i"), project.icoon);
         projectModal.querySelector("#project-modal-title").textContent = inTaal(project.titel);
         projectModal.querySelector(".project-modal-description").textContent = inTaal(project.beschrijving);
         // Screenshot en demo in het thema dat nu actief is, als het project er een lichte versie van heeft
@@ -1854,7 +2066,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Mobiele weergave: header weg bij naar beneden scrollen, terug bij een stukje omhoog.
     // Bovenaan de pagina, met het menu open of met toetsenbordfocus in de header blijft hij staan.
     const header = document.querySelector(".site-header");
-    const headerKanVerbergen = window.matchMedia("(max-width: 1199.98px)");
+    // Alleen op een liggende gsm (weinig hoogte) schuift de header nog weg; rechtop blijft hij staan
+    const headerKanVerbergen = window.matchMedia("(max-width: 1199.98px) and (max-height: 500px)");
     const HEADER_START = 150;      // eerst zo ver naar beneden voor de header verdwijnt
     const HEADER_OMHOOG = 8;       // zoveel px omhoog voor hij terugkomt (geen gespring bij een schokje)
     let vorigeScrollY = window.scrollY;
@@ -1897,12 +2110,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Alles wat meebeweegt met de scrollpositie, in één listener
-    // P-Doom-pil op gsm en tablet: na het scrollen krimpt hij tot het klokje (style.css)
+    // P-Doom-pil: na het scrollen krimpt hij tot het klokje rechtsonder (style.css)
     const pdoomPilCompact = document.querySelector("#pdoom-pil");
 
     function werkPdoomPilBij() {
         if (pdoomPilCompact) {
-            pdoomPilCompact.classList.toggle("is-compact", headerKanVerbergen.matches && window.scrollY > 500);
+            pdoomPilCompact.classList.toggle("is-compact", window.scrollY > 500);
         }
     }
 

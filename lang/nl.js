@@ -209,7 +209,7 @@ const TAAL_NL = {
     "privacy.maps": "<strong>Google Maps</strong> toont de kaart van Balen in de footer. Google kan "
         + "daarbij cookies plaatsen",
     "privacy.jsdelivr": "<strong>jsDelivr</strong> levert Bootstrap",
-    "privacy.cdnjs": "<strong>cdnjs (Cloudflare)</strong> levert de iconen van Font Awesome en de "
+    "privacy.cdnjs": "<strong>cdnjs (Cloudflare)</strong> levert de merklogo's van Font Awesome en de "
         + "bibliotheek jsPDF voor de cv-pdf",
     "privacy.contactKop": "Als je contact opneemt",
     "privacy.contact": "Stuur je me een bericht via het contactformulier, een e-mail, bel je me of stuur "
