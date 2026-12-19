@@ -237,6 +237,34 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Hamburgermenu
+    // Het logo: na het tikken bij het openen (style.css) staat het stil. Tikken of met de muis
+    // erover tikt WB opnieuw en trekt de streep eronder nog eens.
+    const logo = document.querySelector(".logo");
+
+    logo.addEventListener("animationend", function (gebeurtenis) {
+        if (gebeurtenis.animationName === "logo-streep") {
+            logo.classList.add("is-klaar");
+            logo.classList.remove("is-opnieuw");
+        }
+    });
+
+    function tikLogoOpnieuw() {
+        // Pas na de eerste animatie, en niet met "minder beweging" (dan komt is-klaar er nooit).
+        // Loopt de animatie al, dan gewoon laten uitspelen.
+        if (!logo.classList.contains("is-klaar") || logo.classList.contains("is-opnieuw")) {
+            return;
+        }
+
+        logo.classList.add("is-opnieuw");
+    }
+
+    logo.addEventListener("click", tikLogoOpnieuw);
+    logo.addEventListener("pointerenter", function (gebeurtenis) {
+        if (gebeurtenis.pointerType === "mouse") {
+            tikLogoOpnieuw();
+        }
+    });
+
     const menuKnop = document.querySelector(".menu-button");
     const menuIcoon = menuKnop.querySelector("i");
     const navigatie = document.querySelector(".site-nav");
@@ -2118,6 +2146,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Op iPhones kan je even voorbij de rand scrollen, dus tussen 0 en 1 houden
         voortgang = Math.min(Math.max(voortgang, 0), 1);
+
+        // Een browser stopt soms een fractie van een pixel voor het einde; dan is de balk vol
+        if (scrollbareHoogte > 0 && scrollbareHoogte - window.scrollY < 2) {
+            voortgang = 1;
+        }
         // Alleen de waarde; style.css zet ze om in de breedte van de balk
         voortgangsbalk.style.setProperty("--voortgang", voortgang);
     }
