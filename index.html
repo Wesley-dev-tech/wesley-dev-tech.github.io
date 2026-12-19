@@ -52,9 +52,9 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 
-    <link rel="stylesheet" href="style.css?v=200">
+    <link rel="stylesheet" href="style.css?v=201">
     <!-- Iconen van de interface (Material Symbols Rounded, vol) als maskers, in één eigen bestand -->
-    <link rel="stylesheet" href="icons.css?v=200">
+    <link rel="stylesheet" href="icons.css?v=201">
     <link rel="icon" href="/favicon-v3-192x192.png" type="image/png" sizes="192x192">
     <link rel="icon" href="/favicon.ico?v=145" sizes="16x16 32x32 48x48">
     <link rel="icon" href="/favicon-v3-96x96.png" type="image/png" sizes="96x96">
@@ -69,15 +69,15 @@
 
     <!-- De teksten per taal, en daarna script.js. Allebei in de head, zodat het thema en de taal al
          staan voor de pagina getekend wordt. De rest van script.js wacht zelf tot de HTML geladen is. -->
-    <script src="lang/en.js?v=200"></script>
-    <script src="lang/nl.js?v=200"></script>
-    <script src="script.js?v=200"></script>
+    <script src="lang/en.js?v=201"></script>
+    <script src="lang/nl.js?v=201"></script>
+    <script src="script.js?v=201"></script>
 
     <!-- jsPDF en mijn eigen script dat er de cv-pdf mee tekent; defer laadt ze zonder de pagina op te houden -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
         integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"
         defer></script>
-    <script src="cv-pdf.js?v=200" defer></script>
+    <script src="cv-pdf.js?v=201" defer></script>
 </head>
 
 <body>
@@ -106,37 +106,31 @@
                 <li>
                     <a href="#about">
                         <i class="ms" data-icon="person" aria-hidden="true"></i> <span data-i18n="nav.about">About Me</span>
-                        <span class="nav-nummer" aria-hidden="true">01</span>
                     </a>
                 </li>
                 <li>
                     <a href="#education">
                         <i class="ms" data-icon="school" aria-hidden="true"></i> <span data-i18n="nav.education">Education</span>
-                        <span class="nav-nummer" aria-hidden="true">02</span>
                     </a>
                 </li>
                 <li>
                     <a href="#cv">
                         <i class="ms" data-icon="description" aria-hidden="true"></i> <span data-i18n="nav.cv">Resume</span>
-                        <span class="nav-nummer" aria-hidden="true">03</span>
                     </a>
                 </li>
                 <li>
                     <a href="#skills">
                         <i class="ms" data-icon="code" aria-hidden="true"></i> <span data-i18n="nav.skills">Tech Stack</span>
-                        <span class="nav-nummer" aria-hidden="true">04</span>
                     </a>
                 </li>
                 <li>
                     <a href="#projects">
                         <i class="ms" data-icon="folder_open" aria-hidden="true"></i> <span data-i18n="nav.projects">Projects</span>
-                        <span class="nav-nummer" aria-hidden="true">05</span>
                     </a>
                 </li>
                 <li>
                     <a href="#contact">
                         <i class="ms" data-icon="mail" aria-hidden="true"></i> Contact
-                        <span class="nav-nummer" aria-hidden="true">06</span>
                     </a>
                 </li>
             </ul>
@@ -269,7 +263,6 @@
         <section id="about" class="section">
             <div class="container section-grid">
                 <div class="section-head">
-                    <span class="section-index" aria-hidden="true">01</span>
                     <h2 class="section-title"><i class="ms section-title-icon" data-icon="person" aria-hidden="true"></i><span data-i18n="about.titel">About Me</span></h2>
                 </div>
 
@@ -320,7 +313,6 @@
         <section id="education" class="section section-alt">
             <div class="container section-grid">
                 <div class="section-head">
-                    <span class="section-index" aria-hidden="true">02</span>
                     <h2 class="section-title"><i class="ms section-title-icon" data-icon="school" aria-hidden="true"></i><span data-i18n="education.titel">My Education</span></h2>
                 </div>
 
@@ -374,7 +366,6 @@
         <section id="cv" class="section">
             <div class="container section-grid">
                 <div class="section-head">
-                    <span class="section-index" aria-hidden="true">03</span>
                     <h2 class="section-title"><i class="ms section-title-icon" data-icon="description" aria-hidden="true"></i><span data-i18n="cv.titel">My Resume</span></h2>
                 </div>
 
@@ -762,12 +753,14 @@
                                         <div class="cv-group">
                                             <h5 class="cv-subhead" data-i18n="cv.kenmerken">Personal traits</h5>
                                             <ul class="tag-list cv-traits">
+                                                <!-- In deze volgorde passen ze op een gsm op twee regels van drie,
+                                                     in het Engels en in het Nederlands (style.css) -->
                                                 <li data-i18n="cv.leergierig">Eager to learn</li>
-                                                <li data-i18n="cv.analytisch">Analytical</li>
-                                                <li data-i18n="cv.probleemoplossend">Problem solver</li>
-                                                <li data-i18n="cv.nauwkeurig">Accurate</li>
                                                 <li data-i18n="cv.zelfstandig">Independent</li>
                                                 <li data-i18n="cv.nieuwsgierig">Curious</li>
+                                                <li data-i18n="cv.probleemoplossend">Problem solver</li>
+                                                <li data-i18n="cv.analytisch">Analytical</li>
+                                                <li data-i18n="cv.nauwkeurig">Accurate</li>
                                             </ul>
                                         </div>
                                     </section>
@@ -796,7 +789,6 @@
         <section id="skills" class="section section-alt">
             <div class="container section-grid">
                 <div class="section-head">
-                    <span class="section-index" aria-hidden="true">04</span>
                     <h2 class="section-title"><i class="ms section-title-icon" data-icon="code" aria-hidden="true"></i><span data-i18n="skills.titel">My Tech Stack</span></h2>
                 </div>
 
@@ -1111,7 +1103,6 @@
             <div class="container">
                 <div class="section-head-row">
                     <div class="section-head">
-                        <span class="section-index" aria-hidden="true">05</span>
                         <h2 class="section-title"><i class="ms section-title-icon" data-icon="folder_open" aria-hidden="true"></i><span data-i18n="projects.titel">My Projects</span></h2>
                     </div>
 
@@ -1350,7 +1341,6 @@
             <div class="footer-grid">
                 <div>
                     <div class="section-head">
-                        <span class="section-index" aria-hidden="true">06</span>
                         <h2 class="section-title"><i class="ms section-title-icon" data-icon="mail" aria-hidden="true"></i><span data-i18n="contact.titel">Get in Touch</span></h2>
                     </div>
 

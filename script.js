@@ -250,8 +250,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         navigatie.classList.toggle("menu-is-open", open);
-        // Het sectielabel maakt plaats voor het menu
-        werkSectiePilBij();
         menuKnop.setAttribute("aria-expanded", open);
         menuKnop.setAttribute("aria-label", open ? t("menu.sluit") : t("menu.open"));
         menuIcoon.dataset.icon = open ? "close" : "menu";
@@ -507,44 +505,6 @@ document.addEventListener("DOMContentLoaded", function () {
         stopVeeg();
         legMenuGlasOp(actieveMenulink());
     });
-
-    // Glazen sectielabel op gsm en tablet: een pilletje rechts onder de header dat toont in welke
-    // sectie je zit (bv. "03 CV"), terwijl de inhoud eronderdoor scrolt. Alleen een aanduiding:
-    // schermlezers krijgen de actieve sectie al via aria-current in het menu. In de intro en
-    // met het menu open is het weg. style.css toont het alleen in het glazen ontwerp.
-    const sectiePil = document.createElement("div");
-    const sectiePilNummer = document.createElement("span");
-    const sectiePilNaam = document.createElement("span");
-    const SECTIEPIL_START = 500;    // pas zo ver naar beneden, als de P-Doom-pil al gekrompen is
-
-    sectiePil.className = "sectie-pil";
-    sectiePil.setAttribute("aria-hidden", "true");
-    sectiePilNummer.className = "sectie-pil-nummer";
-    sectiePil.append(sectiePilNummer, sectiePilNaam);
-    // Na de header in de pagina, zodat style.css het kan laten meeschuiven met de header
-    document.querySelector(".site-header").after(sectiePil);
-
-    function werkSectiePilBij() {
-        const link = actieveMenulink();
-        const sectie = document.querySelector(link.getAttribute("href"));
-        const nummer = sectie && sectie.querySelector(".section-index");
-
-        // Het sectienummer en de naam uit het menu, dus altijd in de actieve taal
-        if (nummer) {
-            sectiePilNummer.textContent = nummer.textContent.trim();
-            // De naam van de link, zonder het nummer dat er in het menu achter staat
-            sectiePilNaam.textContent = Array.from(link.childNodes).filter(function (deel) {
-                return !(deel.classList && deel.classList.contains("nav-nummer"));
-            }).map(function (deel) {
-                return deel.textContent;
-            }).join("").trim();
-        }
-
-        sectiePil.classList.toggle("is-zichtbaar",
-            Boolean(nummer) && window.scrollY > SECTIEPIL_START && !menuIsOpen());
-    }
-
-    bijTaalwissel.push(werkSectiePilBij);
 
     // In rust ligt het glas op de actieve link: bij het openen van het menu, als de actieve
     // sectie verandert terwijl het menu open is, en als het scherm van maat verandert
@@ -2218,7 +2178,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function werkScrollpositieBij() {
         werkPdoomPilBij();
         werkActieveLinkBij();
-        werkSectiePilBij();
         werkTerugNaarBovenKnopBij();
         werkVoortgangsbalkBij();
         werkHeaderBij();
