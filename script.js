@@ -1897,7 +1897,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Alles wat meebeweegt met de scrollpositie, in één listener
+    // P-Doom-pil op gsm en tablet: na het scrollen krimpt hij tot het klokje (style.css)
+    const pdoomPilCompact = document.querySelector("#pdoom-pil");
+
+    function werkPdoomPilBij() {
+        if (pdoomPilCompact) {
+            pdoomPilCompact.classList.toggle("is-compact", headerKanVerbergen.matches && window.scrollY > 500);
+        }
+    }
+
     function werkScrollpositieBij() {
+        werkPdoomPilBij();
         werkActieveLinkBij();
         werkTerugNaarBovenKnopBij();
         werkVoortgangsbalkBij();
