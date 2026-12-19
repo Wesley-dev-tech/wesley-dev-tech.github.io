@@ -249,8 +249,11 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    /* 4px kleiner dan de knoppen in de header (44px): een lichte lijn oogt groter dan een
+       donker vlak van dezelfde maat. De marge houdt het logo op dezelfde plaats. */
+    width: 40px;
+    height: 40px;
+    margin: 2px;
     border: 1px solid var(--accent);
     border-radius: var(--radius);
     color: var(--text-color);
@@ -353,7 +356,7 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     height: 44px;
     padding: 3px;
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--bg-secondary);
     font-size: .95rem;
     transition: border-color .2s ease;
@@ -372,7 +375,7 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     bottom: 3px;
     left: 3px;
     width: calc(50% - 3px);
-    border-radius: 999px;
+    border-radius: calc(var(--radius) - 3px);
     background: var(--accent);
     transition: transform .3s ease;
 }
@@ -409,7 +412,7 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     height: 44px;
     padding: 3px;
     border: 1px solid var(--border-color);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--bg-secondary);
     transition: border-color .2s ease;
 }
@@ -419,7 +422,7 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     height: 100%;
     padding: 0 6px;
     border: 0;
-    border-radius: 999px;
+    border-radius: calc(var(--radius) - 1px);
     background: none;
     color: var(--text-muted);
     font-family: var(--font-mono);
@@ -482,8 +485,8 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     }
 
     .logo-mark {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
         font-size: .875rem;
     }
 }
@@ -3293,7 +3296,7 @@ html.modal-is-open {
         top: var(--header-rand);
         margin: var(--header-rand) 12px 0;
         border: 0;
-        border-radius: 24px;
+        border-radius: var(--radius-icon);
         background: none;
         box-shadow: var(--glas-schaduw);
     }
@@ -3358,7 +3361,7 @@ html.modal-is-open {
     }
 
     :root:not([data-glas="uit"]) .menu-button {
-        border-radius: 999px;
+        border-radius: var(--radius);
     }
 
     :root:not([data-glas="uit"]) .menu-button[aria-expanded="true"] {
@@ -3376,7 +3379,7 @@ html.modal-is-open {
         padding: 8px;
         gap: 2px;
         border: 0;
-        border-radius: 26px;
+        border-radius: var(--radius-icon);
         background: var(--glas-tint);
         -webkit-backdrop-filter: var(--glas-filter);
         backdrop-filter: var(--glas-filter);
@@ -3405,7 +3408,7 @@ html.modal-is-open {
         padding: 13px 14px;
         color: var(--text-color);
         border-bottom: 0;
-        border-radius: 18px;
+        border-radius: var(--radius);
     }
 
     :root:not([data-glas="uit"]) .nav-links a[aria-current] {
@@ -3746,7 +3749,7 @@ html.modal-is-open {
         left: 8px;
         z-index: 0;
         display: block;
-        border-radius: 18px;
+        border-radius: var(--radius);
         background: color-mix(in srgb, var(--accent) 16%, transparent);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .05);
         transform: translateY(var(--y, 0)) scale(1);
