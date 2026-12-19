@@ -886,11 +886,10 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     padding: clamp(24px, 4vw, 40px);
 }
 
-/* Kop van de tekstkaart: icoon, label, titel en ondertitel naast elkaar */
-/* Label bovenaan; daaronder het icoonvak naast titel en ondertitel. Het vak loopt van de
+/* Kop van de tekstkaart: het icoonvak naast titel en ondertitel. Het vak loopt van de
    bovenkant van de titel tot de onderkant van de ondertitel, ook als de titel over twee
-   regels loopt. De tekstkolom zelf valt weg (display: contents), zodat label, titel en
-   ondertitel elk een eigen rij in het raster krijgen. */
+   regels loopt. De tekstkolom zelf valt weg (display: contents), zodat titel en ondertitel
+   elk een eigen rij in het raster krijgen. */
 .card-header {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -900,11 +899,6 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
 
 .card-header > div:not(.card-icon) {
     display: contents;
-}
-
-.card-header .card-label {
-    grid-column: 2;
-    grid-row: 1;
 }
 
 .card-header h3 {
@@ -948,13 +942,6 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     width: 52px;
     height: 52px;
     font-size: 1.3rem;
-}
-
-.card-label {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: .75rem;
-    font-weight: 500;
 }
 
 .card-header {
@@ -2197,6 +2184,12 @@ html.modal-is-open {
     background: var(--pdoom-rood);
     box-shadow: 0 0 0 1.5px var(--bg-primary);
     animation: pdoom-pil-sein 1.6s ease-in-out infinite;
+}
+
+/* In de uitgeschreven pil staat geen lichtje voor de tekst; het brandt alleen nog op het
+   gekrompen klokje na het scrollen */
+.pdoom-pil:not(.is-compact) .pdoom-pil-sein {
+    display: none;
 }
 
 /* Sluitknop als rond knopje op de rand rechtsboven, zoals bij de pil van assurio.be */
@@ -4076,4 +4069,46 @@ html.modal-is-open {
     .cv-card .cv-traits li {
         font-size: .64rem;
     }
+}
+
+/* ==========================================================================
+   Rustig glas
+   Het glas ligt vlak op de pagina: een haarlijn scheidt de vlakken, zonder brede slagschaduw
+   of gloed eromheen. De P-Doom-knop, de LinkedIn-knop eronder en de knop op de kaart hebben
+   de hoeken van de andere knoppen in de huisstijl in plaats van een pilvorm. Het gekrompen
+   klokje na het scrollen blijft rond.
+   ========================================================================== */
+:root {
+    --glas-schaduw: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+:root[data-theme="light"] {
+    --glas-schaduw: 0 0 0 1px rgba(60, 40, 20, .07);
+}
+
+/* De koperen knop: zelfde glans, zonder de koperen gloed errond */
+.pdoom-pil:not(.is-compact) .pdoom-pil-hoofd {
+    border-radius: var(--radius-icon);
+}
+
+.pdoom-pil-hoofd,
+.pdoom-pil-hoofd:hover,
+.pdoom-pil-hoofd:focus-visible {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px var(--overlay);
+}
+
+/* De rode golven volgen de vorm van de knop */
+.pdoom-pil:not(.is-compact) .pdoom-pil-hoofd::before,
+.pdoom-pil:not(.is-compact) .pdoom-pil-hoofd::after {
+    border-radius: calc(var(--radius-icon) + 4px);
+}
+
+/* Het rode lichtje op het gekrompen klokje brandt rustig: de golven geven het signaal al */
+.pdoom-pil-sein {
+    animation: none;
+}
+
+.pdoom-pil-project,
+.kaart-knop {
+    border-radius: var(--radius);
 }

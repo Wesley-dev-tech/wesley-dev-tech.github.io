@@ -613,7 +613,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const tekst = document.getElementById(knop.getAttribute("aria-controls"));
         const label = knop.querySelector("span");
 
-        // Alleen na een klik op "Lees minder" de knop terug in beeld brengen
+        // Alleen na een klik op "Toon minder" de knop terug in beeld brengen
         let ingeklaptDoorBezoeker = false;
 
         // Na het inklappen staat de knop soms onder de header of erboven; dan terug in beeld brengen
@@ -624,9 +624,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // Het label volgt de stand van de tekst, in de actieve taal
+        // Het label volgt de stand van de tekst, in de actieve taal. Ingeklapt zegt de knop wat
+        // erachter zit (data-meer); zonder dat attribuut gewoon "Lees meer".
         function zetLabel() {
-            label.textContent = tekst.classList.contains("is-open") ? t("leesMinder") : t("leesMeer");
+            label.textContent = tekst.classList.contains("is-open")
+                ? t("leesMinder")
+                : t(knop.dataset.meer || "leesMeer");
         }
 
         knop.addEventListener("click", function () {
@@ -781,9 +784,9 @@ document.addEventListener("DOMContentLoaded", function () {
             slug: "portfolio",
             teaser: {
                 en: "The only project here that isn't fictional, because you're right in the middle of it. "
-                    + "Click View details for a look behind the scenes.",
-                nl: "Het enige project hier dat niet fictief is, want je zit er middenin. Klik op Bekijk "
-                    + "details en kijk achter de schermen."
+                    + "Click How I built it for a look behind the scenes.",
+                nl: "Het enige project hier dat niet fictief is, want je zit er middenin. Klik op Zo bouwde "
+                    + "ik het en kijk achter de schermen."
             },
             icoon: "computer",
             beschrijving: {

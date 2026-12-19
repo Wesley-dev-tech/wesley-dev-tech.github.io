@@ -16,7 +16,12 @@ const TAAL_EN = {
 
     // Lees meer
     "leesMeer": "Read more",
-    "leesMinder": "Read less",
+    "leesMinder": "Show less",
+    // Elke knop zegt wat erachter zit (data-meer op de knop in index.html)
+    "meer.about": "The rest of my story",
+    "meer.education": "What I've learned so far",
+    "meer.cv": "My full CV",
+    "meer.skills": "Show all my tools",
 
     // Projecten
     "project.screenshot": "Screenshot of ",
