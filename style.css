@@ -3707,6 +3707,19 @@ html.modal-is-open {
     transform: scale(.94);
 }
 
+/* Gsm en tablet: de socials staan tussen twee lijnen (onder het telefoonnummer en boven de
+   copyright). Boven en onder evenveel ruimte: 32px. Op desktop staan ze in de rechterkolom en
+   hoort de lijn eronder bij de hele footer. */
+@media (max-width: 991.98px) {
+    .social-links {
+        margin-top: 8px;
+    }
+
+    .copyright {
+        margin-top: 32px;
+    }
+}
+
 /* ==========================================================================
    Vegen met je vinger door het menu: het glas volgt je vinger (script.js)
    ========================================================================== */
