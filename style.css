@@ -1312,7 +1312,7 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     display: flex;
     flex-wrap: wrap;
     /* Kleine logo's, in verhouding met de tekst; vijftien passen ruim op één rij */
-    gap: 12px;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1324,10 +1324,18 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     display: flex;
 }
 
+/* 36px op gsm, 40px vanaf een tablet: in verhouding met de titels en de tekst eromheen */
 .skill-icons img {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     transition: transform .2s ease;
+}
+
+@media (min-width: 768px) {
+    .skill-icons img {
+        width: 40px;
+        height: 40px;
+    }
 }
 
 /* Naam boven het logo, pas zichtbaar bij hover (of een tik op touchscreens).
@@ -1347,6 +1355,9 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     opacity: 0;
     pointer-events: none;
     transform: translate(-50%, 4px);
+    /* --verschuif: zoveel schuift script.js de naam opzij om binnen het kader te blijven.
+       Als eigen eigenschap, zodat het opzij schuiven niet mee animeert met het omhoog komen. */
+    translate: var(--verschuif, 0px) 0;
     transition: opacity .2s ease, transform .2s ease;
 }
 
@@ -2464,23 +2475,15 @@ html.modal-is-open {
     opacity: .7;
 }
 
+/* Het berichtveld heeft een vaste hoogte van vijf regels. Wie meer typt, scrolt binnen het
+   veld: het groeit niet mee en je kan het niet groter slepen, zodat het formulier en de kaart
+   ernaast hun maat houden. */
 .contact-row textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
-/* Op touchscreens kun je niet aan het hoekje trekken (iPhone toont het zelfs niet),
-   dus daar groeit het veld vanzelf mee met de tekst. Browsers zonder field-sizing
-   krijgen hetzelfde via script.js. */
-@media (pointer: coarse) {
-    .contact-row textarea {
-        resize: none;
-        field-sizing: content;
-        /* field-sizing negeert rows="5", dus leeg even hoog houden: 5 regels plus padding en rand */
-        min-height: calc(5lh + 22px);
-        /* Zonder field-sizing meet script.js de tekst en geeft die hoogte hier door */
-        height: var(--bericht-hoogte, auto);
-    }
+    height: 154px;
+    /* Vijf regels plus padding en rand, in browsers die de eenheid lh kennen */
+    height: calc(5lh + 22px);
+    overflow-y: auto;
+    resize: none;
 }
 
 .contact-row input:focus,
@@ -2685,12 +2688,22 @@ html.modal-is-open {
                 + (1.15 - 1) / 2 * var(--section-title-size));
     }
 
+    /* Vaste hoogte: de kaart rekt niet mee uit als het formulier ernaast hoger wordt
+       (bv. door foutmeldingen). Met 543px eindigen de social links in rust precies waar de
+       kolom met het formulier eindigt, zoals voorheen. */
     .footer-map {
-        flex: 1 1 auto;
+        flex: none;
+        height: 543px;
         aspect-ratio: auto;
         max-height: none;
-        min-height: 240px;
         margin-bottom: 0;
+    }
+
+    /* Op een smaller scherm (tot 1200px) is de kolom met het formulier een tikje lager */
+    @media (max-width: 1199.98px) {
+        .footer-map {
+            height: 540px;
+        }
     }
 }
 
@@ -3294,9 +3307,10 @@ html.modal-is-open {
 
 @media (max-width: 1199.98px) {
     :root:not([data-glas="uit"]) {
-        /* De header is nu een zwevende capsule: 10px van de bovenrand, 64px hoog */
+        /* De header is nu een zwevende capsule: 12px van de bovenrand, 64px hoog. Die 12px is
+           ook de hoogte van de effen strook bovenaan (.rand-boven), zodat ze op elkaar aansluiten. */
         --header-height: 64px;
-        --header-rand: 10px;
+        --header-rand: 12px;
     }
 
     :root:not([data-glas="uit"]) .site-header {
@@ -3784,4 +3798,359 @@ html.modal-is-open {
     .nav-indicator {
         transition: none !important;
     }
+}
+
+/* ==========================================================================
+   Meer glas, zonder de achtergrond te veranderen
+   Glas toont alleen iets waar er inhoud achter of onder ligt. Daarom zit het hier op wat over
+   de pagina heen komt: de vensters (project en privacybeleid), de knoppen over de screenshot,
+   het sectielabel onder de header en de knop over de kaart.
+   ========================================================================== */
+:root {
+    /* Glas voor een venster met veel tekst: minder doorzichtig dan dat van de knoppen */
+    --glas-venster: color-mix(in srgb, var(--bg-card) 80%, transparent);
+    --glas-venster-schaduw: 0 24px 70px rgba(0, 0, 0, .5);
+}
+
+:root[data-theme="light"] {
+    --glas-venster-schaduw: 0 24px 70px rgba(70, 45, 20, .22);
+}
+
+/* De vensters: glas, met de pagina wazig erachter. De pagina erachter wordt donkerder en
+   bijna kleurloos gemaakt: zo blijft het glas rustig en schijnen koperen onderdelen van de
+   pagina (knoppen, de foto, het klokje) er niet als gekleurde vlekken doorheen. */
+:root:not([data-glas="uit"]) .dialog {
+    border: 0;
+    border-radius: 24px;
+    background: var(--glas-venster);
+    -webkit-backdrop-filter: blur(30px);
+    backdrop-filter: blur(30px);
+    box-shadow: var(--glas-glans), inset 0 0 0 1px var(--glas-rand-zacht), var(--glas-venster-schaduw);
+}
+
+:root:not([data-glas="uit"]) .dialog::backdrop {
+    background: rgba(10, 9, 8, .6);
+    -webkit-backdrop-filter: blur(18px) saturate(25%);
+    backdrop-filter: blur(18px) saturate(25%);
+}
+
+:root[data-theme="light"]:not([data-glas="uit"]) .dialog::backdrop {
+    background: rgba(60, 50, 40, .38);
+}
+
+/* Sluitknop: een ronde glazen knop die bovenaan blijft staan terwijl je door het venster
+   scrolt; de inhoud schuift eronderdoor. De marges zetten hem op dezelfde plaats als vroeger
+   (16px van de rand) zonder dat hij ruimte inneemt: -16 + 44 - 28 = 0. */
+:root:not([data-glas="uit"]) .dialog-close {
+    position: sticky;
+    top: 16px;
+    right: auto;
+    z-index: 3;
+    display: flex;
+    align-self: flex-end;
+    margin: -16px calc(16px - clamp(20px, 4vw, 40px)) -28px auto;
+    border-color: var(--glas-rand-zacht);
+    background: var(--glas-tint);
+    -webkit-backdrop-filter: var(--glas-filter);
+    backdrop-filter: var(--glas-filter);
+    box-shadow: var(--glas-glans), var(--glas-schaduw);
+    font-size: 1.4rem;
+}
+
+:root:not([data-glas="uit"]) .dialog-close:active {
+    background: var(--text-color);
+    color: var(--bg-primary);
+}
+
+@media (hover: hover) {
+    :root:not([data-glas="uit"]) .dialog-close:hover {
+        background: var(--text-color);
+        color: var(--bg-primary);
+    }
+}
+
+/* Vorige en volgende: ronde knoppen op de linker- en rechterrand van de screenshot, half
+   erover en half ernaast, zodat ze zo weinig mogelijk van de screenshot bedekken */
+.project-modal-media {
+    position: relative;
+    width: 100%;
+}
+
+.project-modal-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    border-color: var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-color);
+    font-size: 1.5rem;
+}
+
+.project-modal-prev {
+    left: -16px;
+}
+
+.project-modal-next {
+    right: -16px;
+}
+
+@media (min-width: 768px) {
+    .project-modal-nav {
+        font-size: 1.5rem;
+    }
+
+    .project-modal-prev {
+        left: -22px;
+    }
+
+    .project-modal-next {
+        right: -22px;
+    }
+}
+
+:root:not([data-glas="uit"]) .project-modal-nav {
+    border-color: var(--glas-rand-zacht);
+    background: var(--glas-tint);
+    -webkit-backdrop-filter: var(--glas-filter);
+    backdrop-filter: var(--glas-filter);
+    box-shadow: var(--glas-glans), var(--glas-schaduw);
+}
+
+/* Aan het begin of einde van de lijst: zichtbaar maar uit */
+.project-modal-nav:disabled {
+    opacity: .4;
+}
+
+/* Sectielabel onder de header (script.js); bestaat alleen in het glazen ontwerp op gsm en tablet */
+.sectie-pil {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+    :root:not([data-glas="uit"]) .sectie-pil {
+        position: fixed;
+        top: calc(var(--header-rand) + var(--header-height) + 10px);
+        right: 16px;
+        z-index: 9;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 34px;
+        padding: 0 14px 0 12px;
+        border: 1px solid var(--glas-rand-zacht);
+        border-radius: 999px;
+        background: var(--glas-tint);
+        -webkit-backdrop-filter: var(--glas-filter);
+        backdrop-filter: var(--glas-filter);
+        box-shadow: var(--glas-glans), var(--glas-schaduw);
+        color: var(--text-color);
+        font-size: .82rem;
+        font-weight: 500;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(-8px) scale(.96);
+        transform-origin: top right;
+        transition: opacity .25s ease, transform .3s cubic-bezier(.2, .9, .3, 1.15), top .3s ease;
+        pointer-events: none;
+    }
+
+    :root:not([data-glas="uit"]) .sectie-pil.is-zichtbaar {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Schuift de header weg (liggende gsm), dan schuift het label mee naar boven */
+    :root:not([data-glas="uit"]) .site-header.is-verborgen ~ .sectie-pil {
+        top: 12px;
+    }
+
+    .sectie-pil-nummer {
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: .72rem;
+    }
+}
+
+/* Knop over de kaart: opent Balen in Google Maps. Rechtsboven, waar de kaart zelf niets toont.
+   Op een gsm alleen het icoon (44 bij 44 pixels), vanaf een tablet met tekst. */
+.kaart-knop {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text-color);
+    font-size: .85rem;
+    font-weight: 500;
+    transition: color .2s ease;
+}
+
+.kaart-knop i {
+    font-size: 1.25rem;
+}
+
+.kaart-knop span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (min-width: 576px) {
+    .kaart-knop {
+        padding: 0 16px 0 12px;
+    }
+
+    .kaart-knop span {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+    }
+}
+
+.kaart-knop:hover {
+    color: var(--accent);
+}
+
+:root:not([data-glas="uit"]) .kaart-knop {
+    border-color: var(--glas-rand-zacht);
+    background: var(--glas-tint);
+    -webkit-backdrop-filter: var(--glas-filter);
+    backdrop-filter: var(--glas-filter);
+    box-shadow: var(--glas-glans), var(--glas-schaduw);
+}
+
+/* "Verminder transparantie" of geen backdrop-filter: effen vensters in dezelfde vormen */
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --glas-venster: var(--bg-card);
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --glas-venster: var(--bg-card);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sectie-pil {
+        transition: none !important;
+    }
+}
+
+/* Effen strook helemaal bovenaan op gsm en tablet. iOS 26 legt zijn eigen waas (de "scroll edge
+   effect") over de bovenste 40 pixels van een pagina, waardoor de bovenkant van de zwevende
+   header wazig werd. Safari laat die waas weg als er bovenaan een vaste strook staat over de
+   volle breedte, hoger dan 10px, in één effen kleur en zonder vervaging. Daarom: geen glas en
+   geen doorzichtigheid op deze strook, en ze moet aanraakbaar blijven (geen pointer-events: none). */
+.rand-boven {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+    :root:not([data-glas="uit"]) .rand-boven {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 9;
+        display: block;
+        height: var(--header-rand);
+        background-color: var(--bg-primary);
+    }
+}
+
+/* De rode golven van de P-Doom-pil stoppen net onder de header, zodat ze er niet achter komen
+   (door het glas van de header zag je ze anders als rode kringen). Het masker zit op de rij
+   met de pil en niet op het geheel, zodat de glazen LinkedIn-knop eronder zijn glas houdt.
+   Bovenaan 11px: de ruimte tussen de pil en de header is 12px. Het gekrompen klokje rechtsonder
+   staat vrij en houdt zijn volledige golven. */
+.pdoom-pil-rij {
+    clip-path: inset(-11px -60px -60px -60px);
+}
+
+.pdoom-pil.is-compact .pdoom-pil-rij {
+    clip-path: none;
+}
+
+/* Sectienummers in het uitklapmenu op gsm en tablet, zoals in het sectielabel; op desktop niet */
+.nav-nummer {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+    :root:not([data-glas="uit"]) .nav-links a {
+        display: flex;
+        align-items: center;
+    }
+
+    :root:not([data-glas="uit"]) .nav-nummer {
+        display: block;
+        margin-left: auto;
+        padding-left: 16px;
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: .72rem;
+        font-weight: 500;
+    }
+}
+
+/* Dezelfde glaslaag over de foto en over de kaart: een doorzichtig vel met een lichtrand
+   rondom, een zachte glans vanuit linksboven en een schaduw eronder. De laag ligt boven de
+   afbeelding en vangt geen aanrakingen op, dus de kaart blijft gewoon bedienbaar.
+   De ronde uitsnede van de foto zit daarom op de foto zelf in plaats van op het vak eromheen. */
+.hero-photo {
+    position: relative;
+    overflow: visible;
+    background: none;
+}
+
+.hero-photo img {
+    border-radius: 50%;
+    background: var(--bg-secondary);
+}
+
+:root:not([data-glas="uit"]) .hero-photo,
+:root:not([data-glas="uit"]) .footer-map {
+    box-shadow: var(--glas-schaduw);
+}
+
+:root:not([data-glas="uit"]) .footer-map {
+    border-color: transparent;
+}
+
+:root:not([data-glas="uit"]) .hero-photo::after,
+:root:not([data-glas="uit"]) .footer-map::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: linear-gradient(155deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .05) 26%, transparent 48%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .4),
+        inset 0 0 0 1px rgba(255, 255, 255, .16),
+        inset 0 -26px 34px -26px rgba(255, 255, 255, .12);
+    pointer-events: none;
+}
+
+/* De knop over de kaart ligt boven de glaslaag */
+.kaart-knop {
+    z-index: 2;
 }

@@ -250,6 +250,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         navigatie.classList.toggle("menu-is-open", open);
+        // Het sectielabel maakt plaats voor het menu
+        werkSectiePilBij();
         menuKnop.setAttribute("aria-expanded", open);
         menuKnop.setAttribute("aria-label", open ? t("menu.sluit") : t("menu.open"));
         menuIcoon.dataset.icon = open ? "close" : "menu";
@@ -505,6 +507,44 @@ document.addEventListener("DOMContentLoaded", function () {
         stopVeeg();
         legMenuGlasOp(actieveMenulink());
     });
+
+    // Glazen sectielabel op gsm en tablet: een pilletje rechts onder de header dat toont in welke
+    // sectie je zit (bv. "03 CV"), terwijl de inhoud eronderdoor scrolt. Alleen een aanduiding:
+    // schermlezers krijgen de actieve sectie al via aria-current in het menu. In de intro en
+    // met het menu open is het weg. style.css toont het alleen in het glazen ontwerp.
+    const sectiePil = document.createElement("div");
+    const sectiePilNummer = document.createElement("span");
+    const sectiePilNaam = document.createElement("span");
+    const SECTIEPIL_START = 500;    // pas zo ver naar beneden, als de P-Doom-pil al gekrompen is
+
+    sectiePil.className = "sectie-pil";
+    sectiePil.setAttribute("aria-hidden", "true");
+    sectiePilNummer.className = "sectie-pil-nummer";
+    sectiePil.append(sectiePilNummer, sectiePilNaam);
+    // Na de header in de pagina, zodat style.css het kan laten meeschuiven met de header
+    document.querySelector(".site-header").after(sectiePil);
+
+    function werkSectiePilBij() {
+        const link = actieveMenulink();
+        const sectie = document.querySelector(link.getAttribute("href"));
+        const nummer = sectie && sectie.querySelector(".section-index");
+
+        // Het sectienummer en de naam uit het menu, dus altijd in de actieve taal
+        if (nummer) {
+            sectiePilNummer.textContent = nummer.textContent.trim();
+            // De naam van de link, zonder het nummer dat er in het menu achter staat
+            sectiePilNaam.textContent = Array.from(link.childNodes).filter(function (deel) {
+                return !(deel.classList && deel.classList.contains("nav-nummer"));
+            }).map(function (deel) {
+                return deel.textContent;
+            }).join("").trim();
+        }
+
+        sectiePil.classList.toggle("is-zichtbaar",
+            Boolean(nummer) && window.scrollY > SECTIEPIL_START && !menuIsOpen());
+    }
+
+    bijTaalwissel.push(werkSectiePilBij);
 
     // In rust ligt het glas op de actieve link: bij het openen van het menu, als de actieve
     // sectie verandert terwijl het menu open is, en als het scherm van maat verandert
@@ -2039,6 +2079,62 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // Naam boven een logo (hover of tik, style.css): staat het logo dicht bij de rand, dan zou de
+    // naam buiten het kader vallen en afgekapt worden. Daarom schuift de naam net genoeg opzij
+    // om volledig binnen het kader te blijven. De plaats wordt berekend op het moment dat je
+    // het logo aanraakt of aanwijst, dus ze klopt bij elke schermbreedte en elke taal.
+    const SKILLNAAM_MARGE = 6;      // zoveel px blijft de naam van de rand van het kader
+
+    function houdSkillnaamBinnenKader(logo) {
+        const naam = logo.querySelector(".skill-name");
+
+        if (!naam) {
+            return;
+        }
+
+        // Het kader: het paneel rond de logo's, en alles daarboven dat de inhoud afsnijdt
+        const paneel = logo.closest(".cv-panel") || logo.parentElement;
+        let links = paneel.getBoundingClientRect().left;
+        let rechts = paneel.getBoundingClientRect().right;
+
+        for (let ouder = logo.parentElement; ouder && ouder !== document.body; ouder = ouder.parentElement) {
+            if (getComputedStyle(ouder).overflowX !== "visible") {
+                const kader = ouder.getBoundingClientRect();
+
+                links = Math.max(links, kader.left);
+                rechts = Math.min(rechts, kader.right);
+            }
+        }
+
+        links = Math.max(links, 0) + SKILLNAAM_MARGE;
+        rechts = Math.min(rechts, document.documentElement.clientWidth) - SKILLNAAM_MARGE;
+
+        // Zonder verschuiving staat de naam gecentreerd boven het logo
+        const vak = logo.getBoundingClientRect();
+        const breedte = naam.offsetWidth;
+        const naamLinks = vak.left + vak.width / 2 - breedte / 2;
+        let verschuif = 0;
+
+        if (naamLinks + breedte > rechts) {
+            verschuif = rechts - (naamLinks + breedte);
+        }
+
+        if (naamLinks + verschuif < links) {
+            verschuif = links - naamLinks;
+        }
+
+        naam.style.setProperty("--verschuif", Math.round(verschuif) + "px");
+    }
+
+    document.querySelectorAll(".skill-icons li").forEach(function (logo) {
+        logo.addEventListener("pointerenter", function () {
+            houdSkillnaamBinnenKader(logo);
+        });
+        logo.addEventListener("touchstart", function () {
+            houdSkillnaamBinnenKader(logo);
+        }, { passive: true });
+    });
+
     // Terug-naar-boven-knop
     const terugNaarBovenKnop = document.querySelector("#back-to-top");
 
@@ -2122,6 +2218,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function werkScrollpositieBij() {
         werkPdoomPilBij();
         werkActieveLinkBij();
+        werkSectiePilBij();
         werkTerugNaarBovenKnopBij();
         werkVoortgangsbalkBij();
         werkHeaderBij();
@@ -2173,24 +2270,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const contactFormulier = document.querySelector("#contact-form");
     const contactStatus = document.querySelector("#contact-status");
 
-    // Berichtveld op touchscreens laten meegroeien, voor browsers die field-sizing (style.css) niet kennen
+    // Het berichtveld heeft een vaste hoogte en scrolt binnenin (style.css)
     const berichtVeld = document.querySelector("#contact-bericht");
-    const groeitZelf = !CSS.supports("field-sizing", "content")
-        && window.matchMedia("(pointer: coarse)").matches;
-
-    function pasBerichtHoogteAan() {
-        if (!groeitZelf) {
-            return;
-        }
-
-        // Eerst terug naar de minimumhoogte, zodat het veld ook weer kan krimpen.
-        // Alleen de gemeten waarde; style.css gebruikt ze als hoogte.
-        berichtVeld.style.removeProperty("--bericht-hoogte");
-        const rand = berichtVeld.offsetHeight - berichtVeld.clientHeight;
-        berichtVeld.style.setProperty("--bericht-hoogte", berichtVeld.scrollHeight + rand + "px");
-    }
-
-    berichtVeld.addEventListener("input", pasBerichtHoogteAan);
 
     // De melding onthoudt haar sleutel, zodat ze bij een taalwissel mee vertaald wordt
     let contactStatusSleutel = "";
@@ -2327,7 +2408,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             contactFormulier.reset();
-            pasBerichtHoogteAan();
             werkTellerBij();
             verplichteVelden.forEach(function (veld) {
                 delete veld.dataset.aangeraakt;

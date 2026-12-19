@@ -247,6 +247,8 @@ const TAAL_NL = {
     "form.ongeldigEmail": "Vul een geldig e-mailadres in.",
     "form.tekens": " tekens",
     "footer.kaartTitel": "Balen op Google Maps",
+    "footer.kaartOpen": "Openen in Google Maps",
+    "footer.kaartOpenKort": "Openen in Maps",
     "footer.kaartSrc": "https://maps.google.com/maps?q=Balen,+Belgi%C3%AB&z=12&hl=nl&output=embed",
     "footer.rechten": "Alle rechten voorbehouden",
     "footer.bijgewerkt": "Laatst bijgewerkt op",
