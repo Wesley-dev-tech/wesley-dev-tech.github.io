@@ -2137,6 +2137,14 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollTo({ top: 0, behavior: scrollGedrag() });
     });
 
+    // Badge van Jev in de footer: bij elk bezoek een nieuw adres (tijdstempel erachter), zodat de
+    // browser de afbeelding altijd vers ophaalt en nooit de score van een oude scan toont.
+    const slopBadge = document.querySelector("#slop-badge-beeld");
+
+    if (slopBadge) {
+        slopBadge.src = slopBadge.dataset.src + "?t=" + Date.now();
+    }
+
     // Voortgangsbalk onder de header
     const voortgangsbalk = document.querySelector("#scroll-progress");
 
