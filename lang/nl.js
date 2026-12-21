@@ -27,7 +27,7 @@ const TAAL_NL = {
     "groet.middag": "Goeiemiddag, ik ben",
     "groet.avond": "Goeienavond, ik ben",
     "groet.nacht": "Nog wakker? Ik ben",
-    "hero.intro": "<code class=\"hero-code\">console.log(\"carrièreswitch\")</code> → Boekhouder.exe reageert niet meer. Developer.exe wordt gestart... Na jaren debet en credit is het nu debuggen en committen. Scroll naar beneden voor mijn projecten, van een badgesysteem voor een datacenter tot een aftelklok voor het einde van de mensheid. Vind je een bug, dan noem ik dat een feature. Heb je een idee, stuur me dan een bericht.",
+    "hero.intro": "<code class=\"hero-code\">console.log(\"carrièreswitch\")</code> → Boekhouder.exe reageert niet meer. Developer.exe wordt gestart... Na jaren debet en credit is het nu debuggen en committen. Scroll naar beneden voor mijn projecten, van een badgesysteem voor een datacenter tot een aftelklok voor het einde van de mensheid. Elke bug die je vindt, is een feature. Ideeën zijn welkom, dus stuur me een bericht.",
     "hero.projecten": "Bekijk wat ik bouwde",
     "hero.contact": "Stuur me een bericht",
     "hero.opleiding": "Opleiding",
@@ -49,7 +49,7 @@ const TAAL_NL = {
     "about.ondertitel": "Full Stack Developer in opleiding",
     "about.lead": "Tussen 2010 en 2026 werkte ik in administratie en boekhouding. Ik verwerkte facturen in SAP, volgde leveranciersbalansen op en hielp bij audits. Elke cent moest kloppen. Nu schrijf ik code, met hetzelfde wantrouwen tegenover cijfers die te mooi lijken om waar te zijn.",
     "about.p1": "Websites en apps gewoon gebruiken was op den duur niet meer genoeg. Ik wilde weten wat er achter de knop gebeurt. In 2026 ben ik daarom gestart met de opleiding Full Stack &amp; AI Automation Developer aan SyntraPXL. Geen spijt, wel veel meer browsertabbladen.",
-    "about.p2": "Code werkt zelden de eerste keer. Dan zoek ik uit waar het misloopt, probeer ik iets anders en test ik opnieuw, tot het klopt. Dat ken ik uit de boekhouding: een balans die één euro afwijkt, laat je ook niet zo staan.",
+    "about.p2": "Code werkt zelden de eerste keer. Dan zoek ik uit waar het misloopt, probeer ik iets anders en test ik opnieuw, tot het klopt. In de boekhouding laat je een balans die één euro afwijkt ook niet zo staan.",
     "about.p3": "Programmeren leer je niet in een paar weken, dus ik oefen veel. Voor mijn laatste examen, de module Backend &amp; data fundamentals, haalde ik 97 op 100, met feedback van mijn docent erbij.",
     "about.p4": "Ik wil software bouwen voor mensen die er elke dag mee moeten werken. Dat was ik zelf jarenlang, in SAP. Ik weet dus wat een scherm met drie klikken te veel met je werkdag doet.",
     "leesMeer": "Lees meer",
@@ -67,7 +67,7 @@ const TAAL_NL = {
     "education.p2": "Voor de look van een site leerden we werken met Google Fonts voor lettertypes, Font Awesome voor icoontjes en Coolors.co voor kleurenpaletten. Met die gereedschapskist bouwde ik sindsdien al verschillende projecten, waaronder het portfolio waar je nu door scrollt.",
     "education.p3": "Daarna volgden relationele databanken. In MySQL oefende ik tabellen opbouwen, data normaliseren en SQL-queries schrijven, tot JOIN niet meer als een dreigement klonk. Toen kwamen JavaScript en REST API's, zodat mijn code met de buitenwereld begon te praten. Vervolgens kwam Angular aan de beurt. Dat hoofdstuk is intussen afgesloten, nu werken we met PHP en Laravel.",
     "education.p4": "De opleiding liet me ook kennismaken met Agile en Scrum: sprintplanning, planning poker en een Kanbanbord in Trello. Zo zag ik hoe developers samen plannen en bouwen als team, en dat inschatten vaak moeilijker is dan programmeren.",
-    "education.p5": "Aan het einde van de opleiding wil ik zelfstandig een volledige webapplicatie kunnen bouwen, van front-end tot back-end. Daarbij werk ik steeds meer met agentic coding: een AI-agent schrijft de code en ik blijf de human in the loop. Ik bepaal wat er gebouwd wordt, lees na wat de agent schrijft en beslis wat erin komt. Zo zie ik ook de toekomst van het vak.",
+    "education.p5": "Aan het einde van de opleiding wil ik zelfstandig een volledige webapplicatie kunnen bouwen, van front-end tot back-end. Ik werk steeds meer met agentic coding, waarbij een AI-agent de code schrijft en ik de human in the loop blijf. Ik bepaal wat er gebouwd wordt, lees na wat de agent schrijft en beslis wat erin komt. Zo zie ik ook de toekomst van het vak.",
     "education.p6": "Daarom wil ik de code in mijn projecten ook kunnen uitleggen. Code die ik niet begrijp, komt er niet in. Ik wil weten hoe iets werkt, waarom ik een keuze maakte en hoe ik een bug opspoor.",
 
     // Mijn cv

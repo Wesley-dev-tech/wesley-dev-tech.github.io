@@ -144,8 +144,10 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
     padding: var(--section-space) 0;
 }
 
+/* Eén vlakke achtergrond over de hele pagina: de secties Opleiding en Vaardigheden hebben
+   geen eigen kleurvlak meer. De haarlijn boven elke sectietitel scheidt de secties. */
 .section-alt {
-    background: var(--bg-secondary);
+    background: transparent;
 }
 
 .section > .container::before,
@@ -672,11 +674,11 @@ html:not([data-invoer="toetsenbord"]) :focus-visible {
 
 .hero-greeting {
     display: block;
-    margin-bottom: 14px;
+    /* De begroeting hoort bij de titel: zelfde lettertype als de naam, in een kleinere maat */
+    margin-bottom: 10px;
     color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: clamp(.95rem, .9rem + .3vw, 1.05rem);
-    font-weight: 400;
+    font-size: clamp(1.3rem, 1.1rem + .9vw, 1.75rem);
+    font-weight: 500;
     letter-spacing: 0;
 }
 
