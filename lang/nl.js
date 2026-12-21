@@ -23,6 +23,7 @@ const TAAL_NL = {
 
     // Intro
     "hero.avatarAlt": "Avatar van Wesley Bogaerts met zonnebril",
+    "hero.avatarAltKerst": "Avatar van Wesley Bogaerts met zonnebril en kerstmuts",
     "groet.ochtend": "Goeiemorgen, ik ben",
     "groet.middag": "Goeiemiddag, ik ben",
     "groet.avond": "Goeienavond, ik ben",

@@ -47,6 +47,61 @@ try {
 
 pasThemaToe(opgeslagenThema === "light" ? "light" : "dark");
 
+// Kerstfoto: elk jaar vanaf de maandag van de week waarin 15 december valt, tot en met
+// Driekoningen (6 januari), toont de intro mijn avatar met kerstmuts, daarna vanzelf weer de
+// gewone. De datum telt in Belgische tijd, zodat de wissel voor elke bezoeker op hetzelfde
+// moment gebeurt, waar ter wereld die ook zit.
+function isKerstperiode(datum) {
+    let jaar = datum.getFullYear();
+    let maand = datum.getMonth() + 1;
+    let dag = datum.getDate();
+
+    try {
+        const delen = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/Brussels",
+            year: "numeric",
+            month: "numeric",
+            day: "numeric"
+        }).formatToParts(datum);
+
+        delen.forEach(function (deel) {
+            if (deel.type === "year") {
+                jaar = Number(deel.value);
+            }
+
+            if (deel.type === "month") {
+                maand = Number(deel.value);
+            }
+
+            if (deel.type === "day") {
+                dag = Number(deel.value);
+            }
+        });
+    } catch (fout) {
+        // Browser zonder tijdzones: dan telt de datum van het toestel zelf
+    }
+
+    // De week begint op maandag: getUTCDay geeft 0 voor zondag, 1 voor maandag, ...
+    const weekdag15December = new Date(Date.UTC(jaar, 11, 15)).getUTCDay();
+    const eersteDag = 15 - ((weekdag15December + 6) % 7);
+
+    return (maand === 12 && dag >= eersteDag) || (maand === 1 && dag <= 6);
+}
+
+// index.html roept dit op meteen na de foto, nog voor die getekend wordt, zodat de gewone
+// foto in de kerstperiode niet eerst even te zien is. srcset eerst, anders kiest de browser
+// nog uit de oude lijst. De alt-tekst wisselt mee, ook de Nederlandse (hero.avatarAltKerst).
+function zetSeizoensfoto(foto) {
+    if (!foto || !isKerstperiode(new Date())) {
+        return;
+    }
+
+    foto.srcset = "images/wesley-bogaerts-avatar-kerst-420.webp 420w, images/wesley-bogaerts-avatar-kerst-840.webp 840w";
+    foto.src = "images/wesley-bogaerts-avatar-kerst-840.webp";
+    foto.alt = "Avatar of Wesley Bogaerts wearing sunglasses and a Santa hat";
+    foto.setAttribute("data-i18n-alt", "hero.avatarAltKerst");
+}
+
 // Taal: Engels of Nederlands, los van het thema. De Engelse tekst staat gewoon in index.html;
 // lang/nl.js bevat per sleutel (data-i18n in de HTML) de Nederlandse versie. Teksten die
 // JavaScript zelf maakt, staan in lang/en.js en lang/nl.js.
