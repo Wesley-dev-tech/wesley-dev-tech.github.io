@@ -2,7 +2,7 @@
 // ook opent zonder internet en bij een tweede bezoek meteen op het scherm staat.
 // Verhoog het versienummer bij elke wijziging aan deze lijst: oude caches worden dan opgeruimd.
 
-const VERSIE = "portfolio-v4";
+const VERSIE = "portfolio-v5";
 const SCHIL = VERSIE + "-schil";
 const LOPEND = VERSIE + "-lopend";
 
@@ -107,6 +107,12 @@ self.addEventListener("fetch", function (gebeurtenis) {
                 return bewaard || vanHetNet;
             })
         );
+        return;
+    }
+
+    // De badge van Jev in de footer toont een score die verandert: nooit bewaren, altijd van het
+    // net. Anders blijft een bezoeker het cijfer van een oude scan zien.
+    if (url.hostname === "madewithjev.com") {
         return;
     }
 
