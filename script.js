@@ -1204,7 +1204,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             icoon: "icon-kerstdorp",
             beschrijving: {
-                en: "What happens if you simply ask an AI model for a Christmas village? I typed one short "
+                en: "What happens if you simply ask a new AI model for a Christmas village? I typed one short "
                     + "sentence: 'Build a Christmas village in Three.js'. Claude Opus 5.6 wrote the code, I "
                     + "watched, tested on my iPhone and had an opinion about everything. Three iterations "
                     + "later, after 1 hour and 19 minutes of building, the villagers were strolling across the "
@@ -1215,7 +1215,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     + "Put the village on your home screen and it works as an app, even without internet. What "
                     + "did I learn? The code comes quickly, but someone still has to point out that a carousel "
                     + "is not a washing machine. That\u00a0someone\u00a0was\u00a0me.",
-                nl: "Wat gebeurt er als je een AI-model gewoon om een kerstdorp vraagt? Ik typte vijf "
+                nl: "Wat gebeurt er als je een nieuw AI-model gewoon om een kerstdorp vraagt? Ik typte vijf "
                     + "woorden: 'Bouw een kerstdorp in Three.js'. Claude Opus 5.6 schreef de code, ik keek "
                     + "toe, testte op mijn iPhone en had overal een mening over. Drie iteraties later, na 1 "
                     + "uur en 19 minuten bouwen, wandelden de dorpelingen over het plein. Er is een "
