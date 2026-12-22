@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 1 60 60">
+  <!-- Het logo van Kerstdorp (icon.svg in de repo christmas_village), hier in één kleur: de kerstboom
+       met de ster. De nachtlucht en de sneeuw eromheen zijn weg: het icoonvak is hier het kader.
+       Tussen de twee lagen takken zit een smalle rand en de kerstballen zijn eruit gesneden,
+       zodat ze ook klein te zien zijn. De stam is lichter, zodat de boom en de ster eruit springen.
+       style.css gebruikt dit als masker en kleurt het in het koper van het icoonvak. -->
+  <defs>
+    <mask id="ballen" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="32" cy="29" r="3.4"/>
+      <circle cx="21.500" cy="46.500" r="3.6"/><circle cx="34" cy="44" r="3.6"/><circle cx="44" cy="48" r="3.6"/>
+    </mask>
+  </defs>
+  <g mask="url(#ballen)" stroke="#000" stroke-width="3" stroke-linejoin="round">
+    <path d="M32 18 45 33.500Q32 38 19 33.500Z"/>
+    <path d="M17.500 38.500Q32 43 46.500 38.500L55 51Q32 57 9 51Z"/>
+  </g>
+  <path d="M27.500 57h9v4h-9z" opacity=".6"/>
+  <path d="M32 1.500l2.900 5.500 6.100 1-4.300 4.400.9 6.100L32 15.800l-5.600 2.700.9-6.100L23 8l6.100-1z"/>
+</svg>

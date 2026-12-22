@@ -752,7 +752,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // (afbeelding en afbeeldingLicht); een naam die in beide
     // talen gelijk is (zoals "Polestar 6"), mag gewoon tekst blijven.
     // icoon: de naam van een Material Symbol (bv. directions_car) of een eigen icoon uit style.css (icon-..., zoals
-    // icon-jiri, icon-bloei, icon-p-doom en icon-accessdesk: het logo van de app, in het koper van het icoonvak).
+    // icon-jiri, icon-bloei, icon-p-doom, icon-accessdesk en icon-kerstdorp: het logo van de app, in het koper van het icoonvak).
     const projecten = [
         {
             titel: "Polestar 6",
@@ -1202,7 +1202,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 en: "'Build a Christmas village in Three.js', I asked Claude Opus 5.6. A few iterations later, even the whole village is dancing.",
                 nl: "'Bouw een kerstdorp in Three.js', vroeg ik aan Claude Opus 5.6. Een paar iteraties later danst zelfs heel het dorp."
             },
-            icoon: "holiday_village",
+            icoon: "icon-kerstdorp",
             beschrijving: {
                 en: "What happens if you simply ask an AI model for a Christmas village? I typed one short "
                     + "sentence: 'Build a Christmas village in Three.js'. Claude Opus 5.6 wrote the code, I "
