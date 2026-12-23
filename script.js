@@ -1199,32 +1199,36 @@ document.addEventListener("DOMContentLoaded", function () {
             titel: { en: "Christmas village in 3D", nl: "Kerstdorp in 3D" },
             slug: "kerstdorp",
             teaser: {
-                en: "'Build a Christmas village in Three.js', I asked Claude Opus 5.6. A few iterations later, even the whole village is dancing.",
-                nl: "'Bouw een kerstdorp in Three.js', vroeg ik aan Claude Opus 5.6. Een paar iteraties later danst zelfs heel het dorp."
+                en: "'Build a Christmas village in Three.js', I asked Claude Opus 5.6. By now the village has its own station, a winter fair and a choir.",
+                nl: "'Bouw een kerstdorp in Three.js', vroeg ik aan Claude Opus 5.6. Intussen heeft het dorp een eigen station, een winterkermis en een kerstkoor."
             },
             icoon: "icon-kerstdorp",
             beschrijving: {
                 en: "What happens if you simply ask a new AI model for a Christmas village? I typed one short "
                     + "sentence: 'Build a Christmas village in Three.js'. Claude Opus 5.6 wrote the code, I "
-                    + "watched, tested on my iPhone and had an opinion about everything. Three iterations "
-                    + "later, after 1 hour and 19 minutes of building, the villagers were strolling across the "
-                    + "square. There is a Christmas market, a skating pond, a carousel, a steam train and a "
-                    + "Santa who talks, without a single 3D model: everything is made of shapes and custom "
-                    + "shaders. Looking is allowed, touching is required: switch off someone's lights, throw a "
-                    + "snowball, fly along in the sleigh or press Feest (party) and watch the church dance. "
-                    + "Put the village on your home screen and it works as an app, even without internet. What "
-                    + "did I learn? The code comes quickly, but someone still has to point out that a carousel "
-                    + "is not a washing machine. That\u00a0someone\u00a0was\u00a0me.",
+                    + "watched, tested on my iPhone and had an opinion about everything. Then the village kept on "
+                    + "growing. It got a station where travellers get on and off, and a winter fair with a Ferris "
+                    + "wheel, a swing carousel and a sledding hill. On the market a choir sings five Christmas "
+                    + "classics, and through the church door you walk straight up to the nativity scene. Tap a "
+                    + "villager and you get an answer. Santa reads your letter out loud, replies and tells five "
+                    + "children's stories together with Mrs. Claus. There is not a single 3D model in it: "
+                    + "everything is made of shapes and custom shaders. Press Feest (party) and the grand "
+                    + "Christmas show begins. Put the Christmas village on your home screen and it works as an "
+                    + "app, even without internet. What did I learn? The code comes quickly, but someone still "
+                    + "has to point out that a carousel is not a washing machine, and that "
+                    + "someone\u00a0was\u00a0me.",
                 nl: "Wat gebeurt er als je een nieuw AI-model gewoon om een kerstdorp vraagt? Ik typte vijf "
-                    + "woorden: 'Bouw een kerstdorp in Three.js'. Claude Opus 5.6 schreef de code, ik keek "
-                    + "toe, testte op mijn iPhone en had overal een mening over. Drie iteraties later, na 1 "
-                    + "uur en 19 minuten bouwen, wandelden de dorpelingen over het plein. Er is een "
-                    + "kerstmarkt, een schaatsvijver, een draaimolen, een stoomtrein en een kerstman die "
-                    + "praat, zonder één 3D-model: alles is opgebouwd uit vormen en eigen shaders. Kijken mag, "
-                    + "aanraken moet: doe ergens het licht uit, gooi een sneeuwbal, vlieg mee in de slee of "
-                    + "druk op Feest en zie de kerk dansen. Zet je het dorp op je beginscherm, dan werkt het "
-                    + "als app, zelfs zonder internet. Wat ik eruit leerde? De code komt vlot, maar iemand "
-                    + "moet nog altijd zeggen dat een draaimolen geen centrifuge is. Die\u00a0iemand\u00a0was\u00a0ik."
+                    + "woorden: 'Bouw een kerstdorp in Three.js'. Claude Opus 5.6 schreef de code, ik keek toe, "
+                    + "testte op mijn iPhone en had overal een mening over. Daarna bleef het dorp verder groeien. "
+                    + "Er kwam een station bij waar reizigers in- en uitstappen, en een winterkermis met een "
+                    + "reuzenrad, een zweefmolen en een sleeheuvel. Op de markt zingt een kerstkoor vijf "
+                    + "kerstklassiekers, en door de kerkdeur wandel je zo tot bij de kerststal. Tik op een "
+                    + "dorpeling en die zegt iets terug. De kerstman leest je brief voor, antwoordt en vertelt "
+                    + "samen met de kerstvrouw vijf kinderverhalen. Een 3D-model komt er niet aan te pas: alles "
+                    + "is opgebouwd uit vormen en eigen shaders. Druk op Feest en de grote kerstshow begint. Zet "
+                    + "je het kerstdorp op je beginscherm, dan werkt het als app, zelfs zonder internet. Wat ik "
+                    + "eruit leerde? De code komt vlot, maar iemand moet nog altijd zeggen dat een draaimolen "
+                    + "geen centrifuge is, en die iemand\u00a0was\u00a0ik."
             },
             tags: ["HTML", "CSS", "JavaScript", "Three.js", "PWA"],
             demo: "https://wesley-dev-tech.github.io/christmas_village/",
