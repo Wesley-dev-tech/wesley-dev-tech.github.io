@@ -1232,7 +1232,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             tags: ["HTML", "CSS", "JavaScript", "Three.js", "PWA"],
             demo: "https://wesley-dev-tech.github.io/christmas_village/",
-            afbeelding: "images/kerstdorp.webp",
+            afbeelding: "images/kerstdorp.webp?v=2",
             code: "https://github.com/Wesley-dev-tech/christmas_village"
         },
     ];
@@ -1842,7 +1842,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         return [520, 780, 960].map(function (breedte) {
-            return delen[1] + "-" + breedte + ".webp " + breedte + "w";
+            return delen[1] + "-" + breedte + ".webp" + (delen[2] || "") + " " + breedte + "w"; // het versienummer geldt ook voor de kleine versies
         }).concat(pad + " 1280w").join(", ");
     }
 
@@ -2534,6 +2534,50 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+// Een pagina die nog openstaat, bijvoorbeeld de app op het beginscherm van een iPhone, laadt niet
+// vanzelf opnieuw als je ernaar terugkeert. Dan blijven oude teksten en screenshots staan. Daarom
+// kijkt de site bij elke terugkeer of er een nieuwe versie online staat, en alleen dan herlaadt ze.
+// Nooit terwijl iemand een project bekijkt of iets in het contactformulier getypt heeft.
+(function () {
+    const script = document.querySelector('script[src*="script.js?v="]');
+    const eigenVersie = script ? (script.getAttribute("src").match(/v=(\d+)/) || [])[1] : null;
+    let laatst = Date.now();
+    let bezig = false;
+
+    if (!eigenVersie) {
+        return;
+    }
+
+    function stoort() {
+        const velden = document.querySelectorAll("form input:not([type=hidden]):not([type=checkbox]), form textarea");
+        return !!document.querySelector(".modal.show, dialog[open]")
+            || Array.from(velden).some(function (veld) { return veld.value.trim() !== ""; });
+    }
+
+    function kijkNaarNieuweVersie() {
+        if (document.hidden || bezig || Date.now() - laatst < 20000 || !navigator.onLine) {
+            return;
+        }
+        bezig = true;
+        laatst = Date.now();
+        fetch("/index.html?t=" + laatst, { cache: "no-store" }).then(function (antwoord) {
+            return antwoord.ok ? antwoord.text() : "";
+        }).then(function (tekst) {
+            const nieuwste = (tekst.match(/script\.js\?v=(\d+)/) || [])[1];
+            if (nieuwste && Number(nieuwste) > Number(eigenVersie) && !stoort()) {
+                location.reload();
+            }
+        }).catch(function () {
+            // Geen verbinding: de volgende keer opnieuw.
+        }).then(function () {
+            bezig = false;
+        });
+    }
+
+    document.addEventListener("visibilitychange", kijkNaarNieuweVersie);
+    window.addEventListener("pageshow", kijkNaarNieuweVersie);
+})();
 
 // De site als app: de service worker bewaart de pagina en haar bestanden, zodat het portfolio
 // ook opent zonder internet en bezoekers het op hun beginscherm kunnen zetten. Op een gewone

@@ -2,7 +2,7 @@
 // ook opent zonder internet en bij een tweede bezoek meteen op het scherm staat.
 // Verhoog het versienummer bij elke wijziging aan deze lijst: oude caches worden dan opgeruimd.
 
-const VERSIE = "portfolio-v5";
+const VERSIE = "portfolio-v6";
 const SCHIL = VERSIE + "-schil";
 const LOPEND = VERSIE + "-lopend";
 
@@ -65,7 +65,10 @@ self.addEventListener("fetch", function (gebeurtenis) {
     // Lukt dat niet, dan komt de bewaarde pagina uit de cache.
     if (verzoek.mode === "navigate") {
         gebeurtenis.respondWith(
-            fetch(verzoek).then(function (antwoord) {
+            // no-cache: de browser vraagt de server altijd of zijn eigen kopie nog klopt
+            fetch(verzoek, { cache: "no-cache" }).catch(function () {
+                return fetch(verzoek);
+            }).then(function (antwoord) {
                 // Alleen de homepagina bewaren als /index.html, niet een andere pagina zoals de
                 // doorlinkpagina /github/: anders zou die offline de homepagina vervangen.
                 if (url.pathname === "/" || url.pathname === "/index.html") {
@@ -81,6 +84,11 @@ self.addEventListener("fetch", function (gebeurtenis) {
                 });
             })
         );
+        return;
+    }
+
+    // De vraag "is er een nieuwe versie?" (zie script.js) gaat altijd naar het net.
+    if (verzoek.cache === "no-store") {
         return;
     }
 
